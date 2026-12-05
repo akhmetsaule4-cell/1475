@@ -1,0 +1,142 @@
+const Games = {
+  // КПТ: «Поймай мысль»
+  catchThought(modal, onWin, onClose) {
+    const rounds = [
+      {
+        thought: '«Я всё испортил на встрече, я неудачник»',
+        options: ['На встрече была одна ошибка — это не определяет меня', 'Я неудачник во всём', 'Мне нужно больше никогда не встречаться с людьми'],
+        correct: 0,
+      },
+      {
+        thought: '«Если я не сдам этот экзамен, жизнь закончена»',
+        options: ['Экзамен — единственное, что важно', 'Провал неприятен, но я смогу пересдать и двигаться дальше', 'Я должен сдать с первого раза любой ценой'],
+        correct: 1,
+      }
+    ];
+
+    let idx = 0;
+    const render = () => {
+      if (idx >= rounds.length) { onWin(); return; }
+      const r = rounds[idx];
+      modal.innerHTML = `
+        <div class="card" style="margin-top:20px">
+          <p class="muted">Раунд ${idx + 1} из ${rounds.length}</p>
+          <div class="game-question">${r.thought}</div>
+          <div class="game-options">
+            ${r.options.map((o, i) => `<button class="game-option" data-i="${i}">${o}</button>`).join('')}
+          </div>
+          <div class="game-feedback" id="fb"></div>
+          <button class="btn btn-ghost btn-block" id="cbt-close" style="margin-top:12px">Выйти</button>
+        </div>
+      `;
+      modal.querySelector('#cbt-close').onclick = onClose;
+      modal.querySelectorAll('.game-option').forEach(btn => {
+        btn.onclick = () => {
+          const i = +btn.dataset.i;
+          const fb = modal.querySelector('#fb');
+          if (i === r.correct) {
+            btn.classList.add('correct');
+            fb.textContent = '✅ Верно! Это более сбалансированная мысль.';
+            fb.className = 'game-feedback ok';
+            modal.querySelectorAll('.game-option').forEach(b => b.disabled = true);
+            setTimeout(() => { idx++; render(); }, 1000);
+          } else {
+            btn.classList.add('wrong');
+            fb.textContent = '❌ Попробуйте ещё раз — какая мысль более реалистична?';
+            fb.className = 'game-feedback err';
+          }
+        };
+      });
+    };
+    render();
+  },
+
+  // Дыхание 4-7-8
+  breathing(modal, onWin, onClose) {
+    modal.innerHTML = `
+      <div class="card" style="margin-top:20px">
+        <h2>Дыхание 4-7-8</h2>
+        <p class="muted">Вдох 4 сек — задержка 7 сек — выдох 8 сек. Сделайте 3 цикла.</p>
+        <div class="breathe-stage"><div class="breathe-circle" id="bcircle">Готовы?</div></div>
+        <p class="muted" id="bstatus" style="text-align:center">Нажмите «Начать»</p>
+        <button class="btn btn-primary btn-block" id="bstart" style="margin-top:12px">Начать</button>
+        <button class="btn btn-ghost btn-block" id="bclose" style="margin-top:8px">Выйти</button>
+      </div>
+    `;
+    const circle = modal.querySelector('#bcircle');
+    const status = modal.querySelector('#bstatus');
+    const startBtn = modal.querySelector('#bstart');
+    const closeBtn = modal.querySelector('#bclose');
+
+    closeBtn.onclick = onClose;
+    let cycles = 0, timer;
+
+    const cycle = () => {
+      if (cycles >= 3) { clearTimeout(timer); onWin(); return; }
+      circle.classList.add('inhale');
+      circle.textContent = 'Вдох';
+      status.textContent = `Цикл ${cycles + 1} из 3`;
+      timer = setTimeout(() => {
+        circle.textContent = 'Задержка';
+        timer = setTimeout(() => {
+          circle.classList.remove('inhale');
+          circle.classList.add('exhale');
+          circle.textContent = 'Выдох';
+          timer = setTimeout(() => {
+            circle.classList.remove('exhale');
+            cycles++;
+            cycle();
+          }, 8000);
+        }, 7000);
+      }, 4000);
+    };
+
+    startBtn.onclick = () => {
+      startBtn.disabled = true;
+      startBtn.textContent = 'В процессе…';
+      cycle();
+    };
+  },
+
+  // Сортировка эмоций
+  sortEmotions(modal, onWin, onClose) {
+    const items = [
+      { text: 'Тревога', type: 'hard' }, { text: 'Радость', type: 'easy' },
+      { text: 'Раздражение', type: 'hard' }, { text: 'Спокойствие', type: 'easy' },
+      { text: 'Грусть', type: 'hard' }, { text: 'Благодарность', type: 'easy' },
+    ].sort(() => Math.random() - 0.5);
+
+    modal.innerHTML = `
+      <div class="card" style="margin-top:20px">
+        <h2>Сортировка эмоций</h2>
+        <p class="muted">Определите, что это эмоция, а что — состояние спокойствия.</p>
+        <div id="sort-pool" style="margin-top:12px">
+          ${items.map((it, i) => `<button class="sort-chip" data-i="${i}" data-type="${it.type}">${it.text}</button>`).join('')}
+        </div>
+        <div class="sort-grid">
+          <div class="sort-col" data-col="hard"><h4>💭 Эмоция</h4></div>
+          <div class="sort-col" data-col="easy"><h4>🌿 Спокойствие</h4></div>
+        </div>
+        <div class="game-feedback" id="sort-fb"></div>
+        <button class="btn btn-ghost btn-block" id="sort-close" style="margin-top:12px">Выйти</button>
+      </div>
+    `;
+
+    const fb = modal.querySelector('#sort-fb');
+    let placed = 0;
+    modal.querySelector('#sort-close').onclick = onClose;
+
+    modal.querySelectorAll('.sort-chip').forEach(chip => {
+      chip.onclick = () => {
+        const type = chip.dataset.type;
+        modal.querySelector(`[data-col="${type}"]`).appendChild(chip);
+        chip.disabled = true;
+        chip.classList.add('correct');
+        placed++;
+        fb.textContent = `✅ ${chip.textContent} → ${type === 'hard' ? 'эмоция' : 'спокойствие'}`;
+        fb.className = 'game-feedback ok';
+        if (placed === items.length) setTimeout(onWin, 600);
+      };
+    });
+  },
+};

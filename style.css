@@ -1,0 +1,46 @@
+/* ============ Game wrapper ============ */
+.game { text-align: center; padding: 12px 0; }
+.game-question { font-size: 18px; font-weight: 700; margin: 16px 0; }
+.game-options { display: grid; gap: 12px; max-width: 420px; margin: 0 auto; }
+.game-option {
+  padding: 14px 18px; border-radius: 12px;
+  border: 2px solid #e2e8f0; background: #fff;
+  cursor: pointer; font-size: 15px; text-align: left;
+  transition: all .15s;
+}
+.game-option:hover { border-color: var(--accent); }
+.game-option.correct { border-color: var(--ok); background: #ecfdf5; }
+.game-option.wrong { border-color: var(--danger); background: #fef2f2; }
+.game-feedback { margin-top: 16px; font-weight: 600; min-height: 24px; }
+.game-feedback.ok { color: var(--ok); }
+.game-feedback.err { color: var(--danger); }
+
+/* ============ Breathing ============ */
+.breathe-stage {
+  display: grid; place-items: center;
+  height: 260px; margin: 20px 0;
+}
+.breathe-circle {
+  width: 140px; height: 140px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: grid; place-items: center;
+  color: #fff; font-weight: 700; font-size: 16px;
+  transition: transform 4s ease-in-out;
+  box-shadow: 0 0 40px rgba(99, 102, 241, .4);
+}
+.breathe-circle.inhale { transform: scale(1.6); }
+.breathe-circle.exhale { transform: scale(1); }
+
+/* ============ Emotion sort ============ */
+.sort-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.sort-col {
+  background: #f8fafc; border-radius: 12px; padding: 12px; min-height: 180px;
+}
+.sort-col h4 { font-size: 14px; margin-bottom: 8px; text-align: center; }
+.sort-chip {
+  display: block; width: 100%; padding: 10px;
+  margin-bottom: 8px; border-radius: 8px;
+  border: 1px solid #e2e8f0; background: #fff;
+  cursor: pointer; font-size: 14px;
+}
+.sort-chip:hover { border-color: var(--accent); }

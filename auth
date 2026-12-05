@@ -1,0 +1,112 @@
+const Daily = {
+  tasks: [
+    { id: 'mood',      icon: '😊', title: 'Чек-ин настроения',     desc: '10 сек — отметьте эмоцию' },
+    { id: 'cbt',       icon: '🧠', title: 'Поймай мысль',          desc: 'КПТ-упражнение в игровой форме' },
+    { id: 'breath',    icon: '🌬️', title: 'Дыхание 4-7-8',         desc: '60 сек — успокойте нервную систему' },
+    { id: 'game',      icon: '🎮', title: 'Сортировка эмоций',     desc: 'Мини-игра на осознанность' },
+    { id: 'gratitude', icon: '📝', title: 'Дневник благодарности', desc: 'Одна строка — что было хорошо' },
+  ],
+
+  render(container) {
+    const today = Store.todayKey();
+    const progress = Store.get().dailyProgress[today] || {};
+
+    container.innerHTML = `
+      <div class="daily-header">
+        <div>
+          <h1 style="font-size:24px">Ежедневный блок</h1>
+          <p class="muted">${new Date().toLocaleDateString('ru', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+        </div>
+        <a href="#/cabinet" class="btn btn-ghost">← В кабинет</a>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <ul class="task-list">
+          ${this.tasks.map(t => `
+            <li class="task-item ${progress[t.id] ? 'done' : ''}" data-task="${t.id}">
+              <div class="task-icon">${t.icon}</div>
+              <div class="task-body"><h4>${t.title}</h4><p>${t.desc}</p></div>
+              <button class="btn ${progress[t.id] ? 'btn-ok' : 'btn-primary'}" ${progress[t.id] ? 'disabled' : ''}>
+                ${progress[t.id] ? '✓' : 'Начать'}
+              </button>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+      <div id="task-modal"></div>
+    `;
+
+    container.querySelectorAll('.task-item').forEach(el => {
+      const btn = el.querySelector('button');
+      if (btn.disabled) return;
+      btn.addEventListener('click', () => this.openTask(el.dataset.task));
+    });
+  },
+
+  openTask(id) {
+    const modal = document.getElementById('task-modal');
+    const close = () => { modal.innerHTML = ''; };
+    const handlers = {
+      mood: () => this.taskMood(modal, close), cbt: () => this.taskCBT(modal, close),
+      breath: () => this.taskBreath(modal, close), game: () => this.taskGame(modal, close),
+      gratitude: () => this.taskGratitude(modal, close),
+    };
+    handlers[id]?.();
+  },
+
+  complete(id, extra = {}) {
+    const today = Store.todayKey();
+    Store.update(s => {
+      s.dailyProgress[today] = s.dailyProgress[today] || {};
+      s.dailyProgress[today][id] = true;
+      const done = Object.values(s.dailyProgress[today]).filter(Boolean).length;
+      if (done === 5 && !s.achievements.includes('first-day')) s.achievements.push('first-day');
+      if (id === 'cbt' && !s.achievements.includes('cbt-master')) s.achievements.push('cbt-master');
+      if (id === 'breath' && !s.achievements.includes('breath-master')) s.achievements.push('breath-master');
+    });
+    App.toast('✓ Задача выполнена');
+    location.hash = '#/daily';
+  },
+
+  taskMood(modal, close) {
+    const moods = ['😢','😕','😐','🙂','😄'];
+    modal.innerHTML = `
+      <div class="card" style="margin-top:20px">
+        <h2>Как вы себя чувствуете?</h2>
+        <div class="mood-grid" style="margin:16px 0">
+          ${moods.map((m, i) => `<button class="mood-btn" data-mood="${i+1}">${m}</button>`).join('')}
+        </div>
+        <button class="btn btn-ghost btn-block" id="mood-cancel">Отмена</button>
+      </div>
+    `;
+    modal.querySelector('#mood-cancel').onclick = close;
+    modal.querySelectorAll('.mood-btn').forEach(btn => {
+      btn.onclick = () => {
+        Store.update(s => { s.moodLog.push({ date: new Date().toISOString(), mood: +btn.dataset.mood }); s.moodLog = s.moodLog.slice(-90); });
+        this.complete('mood'); close();
+      };
+    });
+  },
+
+  taskCBT(modal, close) { Games.catchThought(modal, () => this.complete('cbt'), close); },
+  taskBreath(modal, close) { Games.breathing(modal, () => this.complete('breath'), close); },
+  taskGame(modal, close) { Games.sortEmotions(modal, () => this.complete('game'), close); },
+
+  taskGratitude(modal, close) {
+    modal.innerHTML = `
+      <div class="card" style="margin-top:20px">
+        <h2>Одна хорошая вещь</h2>
+        <p class="muted">Что сегодня порадовало?</p>
+        <div class="form-group" style="margin-top:12px">
+          <input id="gratitude-input" placeholder="Например: тёплый разговор с другом" maxlength="120" />
+        </div>
+        <button class="btn btn-primary btn-block" id="gratitude-save">Сохранить</button>
+        <button class="btn btn-ghost btn-block" id="gratitude-cancel" style="margin-top:8px">Отмена</button>
+      </div>
+    `;
+    modal.querySelector('#gratitude-cancel').onclick = close;
+    modal.querySelector('#gratitude-save').onclick = () => {
+      if (!modal.querySelector('#gratitude-input').value.trim()) return;
+      this.complete('gratitude'); close();
+    };
+  },
+};

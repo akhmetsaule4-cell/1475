@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MentalCare — психическое здоровье в твоём телефоне</title>
+  
+  <style>
+    /* ============ ОСНОВНЫЕ СТИЛИ ============ */
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #1e293b;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, .08);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: var(--font);
+      background: #f5f7fb;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: var(--bg);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; }
+    .header nav { display: flex; align-items: center; gap: 20px; }
+    .header nav a { color: #cbd5e1; text-decoration: none; font-size: 14px; }
+    .header nav a:hover { color: #fff; }
+    .call-btn { background: var(--accent); color: #fff !important; padding: 8px 14px; border-radius: 999px; font-weight: 600; }
+
+    /* Layout */
+    #app { flex: 1; padding: 32px 24px; max-width: 1100px; margin: 0 auto; width: 100%; }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; padding: 40px 0; }
+    .hero h1 { font-size: clamp(28px, 4vw, 46px); line-height: 1.15; margin-bottom: 16px; }
+    .hero h1 span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { color: var(--text-muted); font-size: 17px; margin-bottom: 24px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-visual { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius: 24px; aspect-ratio: 1 / 1; display: grid; place-items: center; color: #fff; font-size: 80px; box-shadow: var(--shadow); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px; border: none; cursor: pointer; font-size: 15px; font-weight: 600; transition: transform .1s ease, opacity .2s; text-decoration: none; }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid #cbd5e1; }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-block { width: 100%; justify-content: center; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+    /* Cards */
+    .card { background: var(--card); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+    .card + .card { margin-top: 20px; }
+    .card h2 { font-size: 20px; margin-bottom: 12px; }
+    .card h3 { font-size: 16px; margin-bottom: 8px; }
+    .muted { color: var(--text-muted); font-size: 14px; }
+
+    /* Forms */
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .form-group input { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; font-family: inherit; }
+    .form-group input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .auth-card { max-width: 420px; margin: 40px auto; }
+    .auth-switch { text-align: center; margin-top: 16px; font-size: 14px; }
+    .auth-switch a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    /* Dashboard */
+    .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .stat { text-align: center; }
+    .stat .num { font-size: 34px; font-weight: 800; color: var(--accent); }
+    .stat .label { color: var(--text-muted); font-size: 13px; }
+
+    /* Daily block */
+    .daily-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+    .progress-bar { background: #e2e8f0; border-radius: 999px; height: 8px; overflow: hidden; margin-top: 8px; }
+    .progress-bar > div { background: linear-gradient(90deg, var(--accent), var(--accent-2)); height: 100%; transition: width .4s; }
+
+    .task-list { list-style: none; }
+    .task-item { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 12px; background: #f8fafc; margin-bottom: 12px; }
+    .task-item.done { background: #ecfdf5; }
+    .task-item.done .task-icon { background: var(--ok); color: #fff; }
+    .task-icon { width: 40px; height: 40px; border-radius: 10px; background: #e0e7ff; color: var(--accent); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
+    .task-body { flex: 1; }
+    .task-body h4 { font-size: 15px; }
+    .task-body p { font-size: 13px; color: var(--text-muted); }
+
+    /* Mood */
+    .mood-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mood-btn { width: 56px; height: 56px; border-radius: 14px; border: 2px solid #e2e8f0; background: #fff; font-size: 26px; cursor: pointer; transition: all .15s; }
+    .mood-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .mood-btn.selected { border-color: var(--accent); background: #eef2ff; }
+
+    /* Chart */
+    .chart { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin-top: 12px; }
+    .chart .bar { flex: 1; background: linear-gradient(180deg, var(--accent), var(--accent-2)); border-radius: 6px 6px 0 0; min-height: 4px; position: relative; }
+    .chart .bar span { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--text-muted); }
+
+    /* Contacts */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .contact-card { text-align: center; }
+    .contact-card .icon { font-size: 40px; margin-bottom: 12px; }
+    .contact-card a { color: var(--accent); font-weight: 700; font-size: 20px; text-decoration: none; }
+
+    /* Footer */
+    .footer { background: var(--bg); color: #94a3b8; padding: 20px 24px; text-align: center; font-size: 14px; }
+    .footer a { color: var(--accent-2); text-decoration: none; }
+
+    /* Toast */
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--bg); color: #fff; padding: 12px 24px; border-radius: 12px; font-size: 14px; z-index: 100; transition: transform .3s; box-shadow: var(--shadow); }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Games */
+    .game { text-align: center; padding: 12px 0; }
+    .game-question { font-size: 18px; font-weight: 700; margin: 16px 0; }
+    .game-options { display: grid; gap: 12px; max-width: 420px; margin: 0 auto; }
+    .game-option { padding: 14px 18px; border-radius: 12px; border: 2px solid #e2e8f0; background: #fff; cursor: pointer; font-size: 15px; text-align: left; transition: all .15s; }
+    .game-option:hover { border-color: var(--accent); }
+    .game-option.correct { border-color: var(--ok); background: #ecfdf5; }
+    .game-option.wrong { border-color: var(--danger); background: #fef2f2; }
+    .game-feedback { margin-top: 16px; font-weight: 600; min-height: 24px; }
+    .game-feedback.ok { color: var(--ok); }
+    .game-feedback.err { color: var(--danger); }
+
+    .breathe-stage { display: grid; place-items: center; height: 260px; margin: 20px 0; }
+    .breathe-circle { width: 140px; height: 140px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 16px; transition: transform 4s ease-in-out; box-shadow: 0 0 40px rgba(99, 102, 241, .4); }
+    .breathe-circle.inhale { transform: scale(1.6); }
+    .breathe-circle.exhale { transform: scale(1); }
+
+    .sort-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .sort-col { background: #f8fafc; border-radius: 12px; padding: 12px; min-height: 180px; }
+    .sort-col h4 { font-size: 14px; margin-bottom: 8px; text-align: center; }
+    .sort-chip { display: block; width: 100%; padding: 10px; margin-bottom: 8px; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; cursor: pointer; font-size: 14px; }
+    .sort-chip:hover { border-color: var(--accent); }
+
+    /* Mobile */
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { max-width: 260px; margin: 0 auto; }
+      .header nav a:not(.call-btn) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="#/" class="logo"><span>🧠 MentalCare</span></a>
+    <nav>
+      <a href="#/" data-nav="home">Главная</a>
+      <a href="#/cabinet" data-nav="cabinet">Кабинет</a>
+      <a href="#/contacts" data-nav="contacts">Контакты</a>
+      <a href="tel:1475" class="call-btn">☎ 1475</a>
+    </nav>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="footer">
+    <div><strong>Колл-центр: <a href="tel:1475">1475</a></strong> — круглосуточно, бесплатно</div>
+    <div class="muted">© MentalCare · Демо-проект</div>
+  </footer>
+
+  <script>
+    // ============ 1. STORAGE ============
+    const Store = {
+      KEY: 'mentalcare_v1',
+      load() { try { return JSON.parse(localStorage.getItem(this.KEY)) || this.empty(); } catch { return this.empty(); } },
+      empty() { return { user: null, moodLog: [], dailyProgress: {}, achievements: [] }; },
+      save(state) { localStorage.setItem(this.KEY, JSON.stringify(state)); },
+      get() { return this.load(); },
+      update(fn) { const state = this.load(); fn(state); this.save(state); return state; },
+      todayKey() { return new Date().toISOString().slice(0, 10); },
+    };
+
+    // ============ 2. AUTH ============
+    const Auth = {
+      register(name, phone) {
+        if (!name.trim() || !phone.trim()) return { ok: false, err: 'Заполните все поля' };
+        if (!/^\+?\d{10,12}$/.test(phone.replace(/\s/g, ''))) return { ok: false, err: 'Неверный формат телефона' };
+        Store.update(s => { s.user = { name: name.trim(), phone: phone.trim() }; });
+        return { ok: true };
+      },
+      logout() { Store.update(s => { s.user = null; }); },
+      current() { return Store.get().user; },
+    };
+
+    // ============ 3. GAMES ============
+    const Games = {
+      catchThought(modal, onWin, onClose) {
+        const rounds = [
+          { thought: '«Я всё испортил на встрече, я неудачник»', options: ['На встрече была одна ошибка — это не определяет меня', 'Я неудачник во всём', 'Мне нужно больше никогда не встречаться с людьми'], correct: 0 },
+          { thought: '«Если я не сдам этот экзамен, жизнь закончена»', options: ['Экзамен — единственное, что важно', 'Провал неприятен, но я смогу пересдать и двигаться дальше', 'Я должен сдать с первого раза любой ценой'], correct: 1 }
+        ];
+        let idx = 0;
+        const render = () => {
+          if (idx >= rounds.length) { onWin(); return; }
+          const r = rounds[idx];
+          modal.innerHTML = `
+            <div class="card" style="margin-top:20px">
+              <p class="muted">Раунд ${idx + 1} из ${rounds.length}</p>
+              <div class="game-question">${r.thought}</div>
+              <div class="game-options">${r.options.map((o, i) => `<button class="game-option" data-i="${i}">${o}</button>`).join('')}</div>
+              <div class="game-feedback" id="fb"></div>
+              <button class="btn btn-ghost btn-block" id="cbt-close" style="margin-top:12px">Выйти</button>
+            </div>
+          `;
+          modal.querySelector('#cbt-close').onclick = onClose;
+          modal.querySelectorAll('.game-option').forEach(btn => {
+            btn.onclick = () => {
+              const i = +btn.dataset.i; const fb = modal.querySelector('#fb');
+              if (i === r.correct) {
+                btn.classList.add('correct'); fb.textContent = '✅ Верно! Это более сбалансированная мысль.'; fb.className = 'game-feedback ok';
+                modal.querySelectorAll('.game-option').forEach(b => b.disabled = true);
+                setTimeout(() => { idx++; render(); }, 1000);
+              } else { btn.classList.add('wrong'); fb.textContent = '❌ Попробуйте ещё раз — какая мысль более реалистична?'; fb.className = 'game-feedback err'; }
+            };
+          });
+        };
+        render();
+      },
+      breathing(modal, onWin, onClose) {
+        modal.innerHTML = `
+          <div class="card" style="margin-top:20px">
+            <h2>Дыхание 4-7-8</h2>
+            <p class="muted">Вдох 4 сек — задержка 7 сек — выдох 8 сек. Сделайте 3 цикла.</p>
+            <div class="breathe-stage"><div class="breathe-circle" id="bcircle">Готовы?</div></div>
+            <p class="muted" id="bstatus" style="text-align:center">Нажмите «Начать»</p>
+            <button class="btn btn-primary btn-block" id="bstart" style="margin-top:12px">Начать</button>
+            <button class="btn btn-ghost btn-block" id="bclose" style="margin-top:8px">Выйти</button>
+          </div>
+        `;
+        const circle = modal.querySelector('#bcircle'); const status = modal.querySelector('#bstatus');
+        const startBtn = modal.querySelector('#bstart'); const closeBtn = modal.querySelector('#bclose');
+        closeBtn.onclick = onClose; let cycles = 0, timer;
+        const cycle = () => {
+          if (cycles >= 3) { clearTimeout(timer); onWin(); return; }
+          circle.classList.add('inhale'); circle.textContent = 'Вдох'; status.textContent = `Цикл ${cycles + 1} из 3`;
+          timer = setTimeout(() => {
+            circle.textContent = 'Задержка';
+            timer = setTimeout(() => {
+              circle.classList.remove('inhale'); circle.classList.add('exhale'); circle.textContent = 'Выдох';
+              timer = setTimeout(() => { circle.classList.remove('exhale'); cycles++; cycle(); }, 8000);
+            }, 7000);
+          }, 4000);
+        };
+        startBtn.onclick = () => { startBtn.disabled = true; startBtn.textContent = 'В процессе…'; cycle(); };
+      },
+      sortEmotions(modal, onWin, onClose) {
+        const items = [
+          { text: 'Тревога', type: 'hard' }, { text: 'Радость', type: 'easy' },
+          { text: 'Раздражение', type: 'hard' }, { text: 'Спокойствие', type: 'easy' },
+          { text: 'Грусть', type: 'hard' }, { text: 'Благодарность', type: 'easy' },
+        ].sort(() => Math.random() - 0.5);
+        modal.innerHTML = `
+          <div class="card" style="margin-top:20px">
+            <h2>Сортировка эмоций</h2>
+            <p class="muted">Определите, что это эмоция, а что — состояние спокойствия.</p>
+            <div id="sort-pool" style="margin-top:12px">${items.map((it, i) => `<button class="sort-chip" data-i="${i}" data-type="${it.type}">${it.text}</button>`).join('')}</div>
+            <div class="sort-grid">
+              <div class="sort-col" data-col="hard"><h4>💭 Эмоция</h4></div>
+              <div class="sort-col" data-col="easy"><h4>🌿 Спокойствие</h4></div>
+            </div>
+            <div class="game-feedback" id="sort-fb"></div>
+            <button class="btn btn-ghost btn-block" id="sort-close" style="margin-top:12px">Выйти</button>
+          </div>
+        `;
+        const fb = modal.querySelector('#sort-fb'); let placed = 0;
+        modal.querySelector('#sort-close').onclick = onClose;
+        modal.querySelectorAll('.sort-chip').forEach(chip => {
+          chip.onclick = () => {
+            const type = chip.dataset.type; modal.querySelector(`[data-col="${type}"]`).appendChild(chip);
+            chip.disabled = true; chip.classList.add('correct'); placed++;
+            fb.textContent = `✅ ${chip.textContent} → ${type === 'hard' ? 'эмоция' : 'спокойствие'}`; fb.className = 'game-feedback ok';
+            if (placed === items.length) setTimeout(onWin, 600);
+          };
+        });
+      },
+    };
+
+    // ============ 4. DAILY ============
+    const Daily = {
+      tasks: [
+        { id: 'mood', icon: '😊', title: 'Чек-ин настроения', desc: '10 сек — отметьте эмоцию' },
+        { id: 'cbt', icon: '🧠', title: 'Поймай мысль', desc: 'КПТ-упражнение в игровой форме' },
+        { id: 'breath', icon: '🌬️', title: 'Дыхание 4-7-8', desc: '60 сек — успокойте нервную систему' },
+        { id: 'game', icon: '🎮', title: 'Сортировка эмоций', desc: 'Мини-игра на осознанность' },
+        { id: 'gratitude', icon: '📝', title: 'Дневник благодарности', desc: 'Одна строка — что было хорошо' },
+      ],
+      render(container) {
+        const today = Store.todayKey(); const progress = Store.get().dailyProgress[today] || {};
+        container.innerHTML = `
+          <div class="daily-header">
+            <div><h1 style="font-size:24px">Ежедневный блок</h1><p class="muted">${new Date().toLocaleDateString('ru', { weekday: 'long', day: 'numeric', month: 'long' })}</p></div>
+            <a href="#/cabinet" class="btn btn-ghost">← В кабинет</a>
+          </div>
+          <div class="card" style="margin-top:20px">
+            <ul class="task-list">
+              ${this.tasks.map(t => `
+                <li class="task-item ${progress[t.id] ? 'done' : ''}" data-task="${t.id}">
+                  <div class="task-icon">${t.icon}</div>
+                  <div class="task-body"><h4>${t.title}</h4><p>${t.desc}</p></div>
+                  <button class="btn ${progress[t.id] ? 'btn-ok' : 'btn-primary'}" ${progress[t.id] ? 'disabled' : ''}>${progress[t.id] ? '✓' : 'Начать'}</button>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <div id="task-modal"></div>
+        `;
+        container.querySelectorAll('.task-item').forEach(el => {
+          const btn = el.querySelector('button'); if (btn.disabled) return;
+          btn.addEventListener('click', () => this.openTask(el.dataset.task));
+        });
+      },
+      openTask(id) {
+        const modal = document.getElementById('task-modal'); const close = () => { modal.innerHTML = ''; };
+        const handlers = { mood: () => this.taskMood(modal, close), cbt: () => this.taskCBT(modal, close), breath: () => this.taskBreath(modal, close), game: () => this.taskGame(modal, close), gratitude: () => this.taskGratitude(modal, close) };
+        handlers[id]?.();
+      },
+      complete(id, extra = {}) {
+        const today = Store.todayKey();
+        Store.update(s => {
+          s.dailyProgress[today] = s.dailyProgress[today] || {}; s.dailyProgress[today][id] = true;
+          const done = Object.values(s.dailyProgress[today]).filter(Boolean).length;
+          if (done === 5 && !s.achievements.includes('first-day')) s.achievements.push('first-day');
+          if (id === 'cbt' && !s.achievements.includes('cbt-master')) s.achievements.push('cbt-master');
+          if (id === 'breath' && !s.achievements.includes('breath-master')) s.achievements.push('breath-master');
+        });
+        App.toast('✓ Задача выполнена'); location.hash = '#/daily';
+      },
+      taskMood(modal, close) {
+        const moods = ['😢','😕','😐','🙂','😄'];
+        modal.innerHTML = `<div class="card" style="margin-top:20px"><h2>Как вы себя чувствуете?</h2><div class="mood-grid" style="margin:16px 0">${moods.map((m, i) => `<button class="mood-btn" data-mood="${i+1}">${m}</button>`).join('')}</div><button class="btn btn-ghost btn-block" id="mood-cancel">Отмена</button></div>`;
+        modal.querySelector('#mood-cancel').onclick = close;
+        modal.querySelectorAll('.mood-btn').forEach(btn => {
+          btn.onclick = () => { Store.update(s => { s.moodLog.push({ date: new Date().toISOString(), mood: +btn.dataset.mood }); s.moodLog = s.moodLog.slice(-90); }); this.complete('mood'); close(); };
+        });
+      },
+      taskCBT(modal, close) { Games.catchThought(modal, () => this.complete('cbt'), close); },
+      taskBreath(modal, close) { Games.breathing(modal, () => this.complete('breath'), close); },
+      taskGame(modal, close) { Games.sortEmotions(modal, () => this.complete('game'), close); },
+      taskGratitude(modal, close) {
+        modal.innerHTML = `<div class="card" style="margin-top:20px"><h2>Одна хорошая вещь</h2><p class="muted">Что сегодня порадовало?</p><div class="form-group" style="margin-top:12px"><input id="gratitude-input" placeholder="Например: тёплый разговор с другом" maxlength="120" /></div><button class="btn btn-primary btn-block" id="gratitude-save">Сохранить</button><button class="btn btn-ghost btn-block" id="gratitude-cancel" style="margin-top:8px">Отмена</button></div>`;
+        modal.querySelector('#gratitude-cancel').onclick = close;
+        modal.querySelector('#gratitude-save').onclick = () => { if (!modal.querySelector('#gratitude-input').value.trim()) return; this.complete('gratitude'); close(); };
+      },
+    };
+
+    // ============ 5. DASHBOARD ============
+    const Dashboard = {
+      render(container) {
+        const user = Auth.current(); if (!user) { location.hash = '#/login'; return; }
+        const state = Store.get(); const today = Store.todayKey();
+        const progress = state.dailyProgress[today] || {}; const doneCount = Object.values(progress).filter(Boolean).length;
+        container.innerHTML = `
+          <div class="daily-header">
+            <div><h1 style="font-size:26px">Привет, ${user.name} 👋</h1><p class="muted">Сегодняшний блок: ${doneCount} из 5 задач</p><div class="progress-bar"><div style="width:${(doneCount/5)*100}%"></div></div></div>
+            <a href="#/daily" class="btn btn-primary">▶ Начать блок</a>
+          </div>
+          <div class="dash-grid" style="margin-top:24px">
+            <div class="card stat"><div class="num">${state.moodLog.length}</div><div class="label">записей настроения</div></div>
+            <div class="card stat"><div class="num">${doneCount}</div><div class="label">задач сегодня</div></div>
+            <div class="card stat"><div class="num">${state.achievements.length}</div><div class="label">достижений</div></div>
+          </div>
+          <div class="card" style="margin-top:20px"><h2>График настроения (7 дней)</h2>${this.renderChart(state.moodLog)}</div>
+        `;
+      },
+      renderChart(log) {
+        if (!log.length) return `<p class="muted">Пока нет данных — начните с чек-ина.</p>`;
+        const last7 = log.slice(-7);
+        return `<div class="chart">${last7.map(e => { const height = (e.mood / 5) * 100; const d = new Date(e.date).toLocaleDateString('ru', { weekday: 'short' }); return `<div class="bar" style="height:${height}%"><span>${d}</span></div>`; }).join('')}</div><div style="height:24px"></div>`;
+      },
+    };
+
+    // ============ 6. APP (ROUTER) ============
+    const App = {
+      init() { window.addEventListener('hashchange', () => this.render()); this.render(); },
+      render() {
+        const route = location.hash.slice(2) || 'home'; const app = document.getElementById('app');
+        document.querySelectorAll('[data-nav]').forEach(a => { a.style.color = a.dataset.nav === route ? '#fff' : ''; });
+        switch (route) {
+          case 'home': this.renderHome(app); break;
+          case 'login': this.renderLogin(app); break;
+          case 'register': this.renderRegister(app); break;
+          case 'cabinet': Dashboard.render(app); break;
+          case 'daily': Daily.render(app); break;
+          case 'contacts': this.renderContacts(app); break;
+          default: this.renderHome(app);
+        }
+        window.scrollTo(0, 0);
+      },
+      renderHome(app) {
+        const user = Auth.current();
+        app.innerHTML = `
+          <section class="hero">
+            <div><h1>Психическое здоровье <span>в твоём телефоне</span></h1><p>Ежедневный блок коротких игр и КПТ-упражнений — 5–10 минут в день. Дневник настроения, дыхательные практики и поддержка <strong>1475</strong>.</p>
+            <div class="hero-actions">${user ? `<a href="#/cabinet" class="btn btn-primary">Открыть кабинет →</a>` : `<a href="#/register" class="btn btn-primary">Начать бесплатно</a><a href="#/login" class="btn btn-ghost">Войти</a>`}</div></div>
+            <div class="hero-visual">🧠</div>
+          </section>
+          <section class="dash-grid" style="margin-top:32px">
+            <div class="card"><h3>🎯 Один день = один блок</h3><p class="muted">Чек-ин, КПТ-упражнение, дыхание, мини-игра и дневник.</p></div>
+            <div class="card"><h3>🔒 Конфиденциально</h3><p class="muted">Данные хранятся локально в вашем браузере.</p></div>
+            <div class="card"><h3>☎️ Колл-центр 1475</h3><p class="muted">Круглосуточная поддержка бесплатно.</p></div>
+          </section>
+        `;
+      },
+      renderLogin(app) {
+        app.innerHTML = `<div class="card auth-card"><h2>Вход</h2><div class="form-group"><label>Телефон</label><input id="login-phone" placeholder="+7 700 000 00 00" /></div><button class="btn btn-primary btn-block" id="login-btn">Войти</button><p class="auth-switch">Нет аккаунта? <a href="#/register">Зарегистрироваться</a></p></div>`;
+        app.querySelector('#login-btn').onclick = () => { const phone = app.querySelector('#login-phone').value.trim(); const state = Store.get(); if (!state.user || state.user.phone !== phone) return this.toast('Пользователь не найден'); location.hash = '#/cabinet'; };
+      },
+      renderRegister(app) {
+        app.innerHTML = `<div class="card auth-card"><h2>Регистрация</h2><div class="form-group"><label>Имя</label><input id="reg-name" placeholder="Айгерим" /></div><div class="form-group"><label>Телефон</label><input id="reg-phone" placeholder="+7 700 000 00 00" /></div><button class="btn btn-primary btn-block" id="reg-btn">Создать аккаунт</button><p class="auth-switch">Уже есть аккаунт? <a href="#/login">Войти</a></p></div>`;
+        app.querySelector('#reg-btn').onclick = () => { const res = Auth.register(app.querySelector('#reg-name').value, app.querySelector('#reg-phone').value); if (!res.ok) return this.toast(res.err); location.hash = '#/cabinet'; };
+      },
+      renderContacts(app) {
+        app.innerHTML = `<h1 style="font-size:26px; margin-bottom:20px">Контакты</h1><div class="contact-grid"><div class="card contact-card"><div class="icon">☎️</div><h3>Колл-центр</h3><p class="muted">Круглосуточно</p><a href="tel:1475">1475</a></div><div class="card contact-card"><div class="icon">✉️</div><h3>Почта</h3><p class="muted">Для вопросов</p><a href="mailto:help@mentalcare.kz">help@mentalcare.kz</a></div></div>`;
+      },
+      toast(msg) {
+        const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
+        document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('show'));
+        setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 400); }, 2400);
+      },
+    };
+
+    document.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
+</body>
+</html>

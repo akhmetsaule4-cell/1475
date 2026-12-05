@@ -1,0 +1,104 @@
+const App = {
+  init() {
+    window.addEventListener('hashchange', () => this.render());
+    this.render();
+  },
+
+  render() {
+    const route = location.hash.slice(2) || 'home';
+    const app = document.getElementById('app');
+
+    document.querySelectorAll('[data-nav]').forEach(a => {
+      a.style.color = a.dataset.nav === route ? '#fff' : '';
+    });
+
+    switch (route) {
+      case 'home':     this.renderHome(app); break;
+      case 'login':    this.renderLogin(app); break;
+      case 'register': this.renderRegister(app); break;
+      case 'cabinet':  Dashboard.render(app); break;
+      case 'daily':    Daily.render(app); break;
+      case 'contacts': this.renderContacts(app); break;
+      default:         this.renderHome(app);
+    }
+    window.scrollTo(0, 0);
+  },
+
+  renderHome(app) {
+    const user = Auth.current();
+    app.innerHTML = `
+      <section class="hero">
+        <div>
+          <h1>Психическое здоровье <span>в твоём телефоне</span></h1>
+          <p>Ежедневный блок коротких игр и КПТ-упражнений — 5–10 минут в день. Дневник настроения, дыхательные практики и поддержка <strong>1475</strong>.</p>
+          <div class="hero-actions">
+            ${user
+              ? `<a href="#/cabinet" class="btn btn-primary">Открыть кабинет →</a>`
+              : `<a href="#/register" class="btn btn-primary">Начать бесплатно</a><a href="#/login" class="btn btn-ghost">Войти</a>`}
+          </div>
+        </div>
+        <div class="hero-visual">🧠</div>
+      </section>
+      <section class="dash-grid" style="margin-top:32px">
+        <div class="card"><h3>🎯 Один день = один блок</h3><p class="muted">Чек-ин, КПТ-упражнение, дыхание, мини-игра и дневник.</p></div>
+        <div class="card"><h3>🔒 Конфиденциально</h3><p class="muted">Данные хранятся локально в вашем браузере.</p></div>
+        <div class="card"><h3>☎️ Колл-центр 1475</h3><p class="muted">Круглосуточная поддержка бесплатно.</p></div>
+      </section>
+    `;
+  },
+
+  renderLogin(app) {
+    app.innerHTML = `
+      <div class="card auth-card">
+        <h2>Вход</h2>
+        <div class="form-group"><label>Телефон</label><input id="login-phone" placeholder="+7 700 000 00 00" /></div>
+        <button class="btn btn-primary btn-block" id="login-btn">Войти</button>
+        <p class="auth-switch">Нет аккаунта? <a href="#/register">Зарегистрироваться</a></p>
+      </div>
+    `;
+    app.querySelector('#login-btn').onclick = () => {
+      const phone = app.querySelector('#login-phone').value.trim();
+      const state = Store.get();
+      if (!state.user || state.user.phone !== phone) return this.toast('Пользователь не найден');
+      location.hash = '#/cabinet';
+    };
+  },
+
+  renderRegister(app) {
+    app.innerHTML = `
+      <div class="card auth-card">
+        <h2>Регистрация</h2>
+        <div class="form-group"><label>Имя</label><input id="reg-name" placeholder="Айгерим" /></div>
+        <div class="form-group"><label>Телефон</label><input id="reg-phone" placeholder="+7 700 000 00 00" /></div>
+        <button class="btn btn-primary btn-block" id="reg-btn">Создать аккаунт</button>
+        <p class="auth-switch">Уже есть аккаунт? <a href="#/login">Войти</a></p>
+      </div>
+    `;
+    app.querySelector('#reg-btn').onclick = () => {
+      const res = Auth.register(app.querySelector('#reg-name').value, app.querySelector('#reg-phone').value);
+      if (!res.ok) return this.toast(res.err);
+      location.hash = '#/cabinet';
+    };
+  },
+
+  renderContacts(app) {
+    app.innerHTML = `
+      <h1 style="font-size:26px; margin-bottom:20px">Контакты</h1>
+      <div class="contact-grid">
+        <div class="card contact-card"><div class="icon">☎️</div><h3>Колл-центр</h3><p class="muted">Круглосуточно</p><a href="tel:1475">1475</a></div>
+        <div class="card contact-card"><div class="icon">✉️</div><h3>Почта</h3><p class="muted">Для вопросов</p><a href="mailto:help@mentalcare.kz">help@mentalcare.kz</a></div>
+      </div>
+    `;
+  },
+
+  toast(msg) {
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('show'));
+    setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 400); }, 2400);
+  },
+};
+
+document.addEventListener('DOMContentLoaded', () => App.init());

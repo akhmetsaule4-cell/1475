@@ -1,0 +1,46 @@
+const Dashboard = {
+  render(container) {
+    const user = Auth.current();
+    if (!user) { location.hash = '#/login'; return; }
+
+    const state = Store.get();
+    const today = Store.todayKey();
+    const progress = state.dailyProgress[today] || {};
+    const doneCount = Object.values(progress).filter(Boolean).length;
+
+    container.innerHTML = `
+      <div class="daily-header">
+        <div>
+          <h1 style="font-size:26px">Привет, ${user.name} 👋</h1>
+          <p class="muted">Сегодняшний блок: ${doneCount} из 5 задач</p>
+          <div class="progress-bar"><div style="width:${(doneCount/5)*100}%"></div></div>
+        </div>
+        <a href="#/daily" class="btn btn-primary">▶ Начать блок</a>
+      </div>
+      <div class="dash-grid" style="margin-top:24px">
+        <div class="card stat"><div class="num">${state.moodLog.length}</div><div class="label">записей настроения</div></div>
+        <div class="card stat"><div class="num">${doneCount}</div><div class="label">задач сегодня</div></div>
+        <div class="card stat"><div class="num">${state.achievements.length}</div><div class="label">достижений</div></div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h2>График настроения (7 дней)</h2>
+        ${this.renderChart(state.moodLog)}
+      </div>
+    `;
+  },
+
+  renderChart(log) {
+    if (!log.length) return `<p class="muted">Пока нет данных — начните с чек-ина.</p>`;
+    const last7 = log.slice(-7);
+    return `
+      <div class="chart">
+        ${last7.map(e => {
+          const height = (e.mood / 5) * 100;
+          const d = new Date(e.date).toLocaleDateString('ru', { weekday: 'short' });
+          return `<div class="bar" style="height:${height}%"><span>${d}</span></div>`;
+        }).join('')}
+      </div>
+      <div style="height:24px"></div>
+    `;
+  },
+};

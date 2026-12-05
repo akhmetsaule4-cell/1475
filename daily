@@ -1,0 +1,17 @@
+const Auth = {
+  register(name, phone) {
+    if (!name.trim() || !phone.trim()) return { ok: false, err: 'Заполните все поля' };
+    if (!/^\+?\d{10,12}$/.test(phone.replace(/\s/g, '')))
+      return { ok: false, err: 'Неверный формат телефона' };
+    Store.update(s => { s.user = { name: name.trim(), phone: phone.trim() }; });
+    return { ok: true };
+  },
+
+  logout() {
+    Store.update(s => { s.user = null; });
+  },
+
+  current() {
+    return Store.get().user;
+  },
+};
