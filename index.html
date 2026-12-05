@@ -8,88 +8,62 @@
   <style>
     /* ============ ОСНОВНЫЕ СТИЛИ ============ */
     :root {
-      --bg: #0f172a;
-      --bg-soft: #1e293b;
-      --card: #ffffff;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --accent: #6366f1;
-      --accent-2: #22d3ee;
-      --ok: #10b981;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --radius: 16px;
-      --shadow: 0 8px 24px rgba(15, 23, 42, .08);
+      --bg: #0f172a; --bg-soft: #1e293b; --card: #ffffff; --text: #0f172a;
+      --text-muted: #64748b; --accent: #6366f1; --accent-2: #22d3ee;
+      --ok: #10b981; --warn: #f59e0b; --danger: #ef4444;
+      --radius: 16px; --shadow: 0 8px 24px rgba(15, 23, 42, .08);
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
-    body {
-      font-family: var(--font);
-      background: #f5f7fb;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
+    body { font-family: var(--font); background: #f5f7fb; color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
 
-    /* Header */
-    .header {
-      background: var(--bg);
-      color: #fff;
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
+    /* Header & Layout */
+    .header { background: var(--bg); color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
     .logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; }
     .header nav { display: flex; align-items: center; gap: 20px; }
     .header nav a { color: #cbd5e1; text-decoration: none; font-size: 14px; }
     .header nav a:hover { color: #fff; }
     .call-btn { background: var(--accent); color: #fff !important; padding: 8px 14px; border-radius: 999px; font-weight: 600; }
-
-    /* Layout */
     #app { flex: 1; padding: 32px 24px; max-width: 1100px; margin: 0 auto; width: 100%; }
 
-    /* Hero */
+    /* SOS Button */
+    .sos-btn { position: fixed; bottom: 30px; right: 30px; background: var(--danger); color: #fff; border: none; border-radius: 50%; width: 70px; height: 70px; font-size: 20px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 20px rgba(239, 68, 68, 0.5); z-index: 999; transition: transform 0.2s; animation: pulse 2s infinite; }
+    .sos-btn:hover { transform: scale(1.1); }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
+
+    /* Hero & Cards */
     .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; padding: 40px 0; }
     .hero h1 { font-size: clamp(28px, 4vw, 46px); line-height: 1.15; margin-bottom: 16px; }
     .hero h1 span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .hero p { color: var(--text-muted); font-size: 17px; margin-bottom: 24px; }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
     .hero-visual { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius: 24px; aspect-ratio: 1 / 1; display: grid; place-items: center; color: #fff; font-size: 80px; box-shadow: var(--shadow); }
-
-    /* Buttons */
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px; border: none; cursor: pointer; font-size: 15px; font-weight: 600; transition: transform .1s ease, opacity .2s; text-decoration: none; }
-    .btn:active { transform: scale(.97); }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-ghost { background: transparent; color: var(--text); border: 1px solid #cbd5e1; }
-    .btn-ok { background: var(--ok); color: #fff; }
-    .btn-block { width: 100%; justify-content: center; }
-    .btn:disabled { opacity: .5; cursor: not-allowed; }
-
-    /* Cards */
     .card { background: var(--card); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
     .card + .card { margin-top: 20px; }
     .card h2 { font-size: 20px; margin-bottom: 12px; }
     .card h3 { font-size: 16px; margin-bottom: 8px; }
     .muted { color: var(--text-muted); font-size: 14px; }
+    .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
 
-    /* Forms */
+    /* Buttons & Forms */
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px; border: none; cursor: pointer; font-size: 15px; font-weight: 600; transition: transform .1s ease, opacity .2s; text-decoration: none; }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid #cbd5e1; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-block { width: 100%; justify-content: center; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
     .form-group { margin-bottom: 16px; }
     .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-    .form-group input { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; font-family: inherit; }
-    .form-group input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .form-group input, .form-group textarea { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; font-family: inherit; resize: vertical; }
+    .form-group input:focus, .form-group textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
     .auth-card { max-width: 420px; margin: 40px auto; }
     .auth-switch { text-align: center; margin-top: 16px; font-size: 14px; }
     .auth-switch a { color: var(--accent); text-decoration: none; font-weight: 600; }
 
-    /* Dashboard */
-    .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    /* Dashboard Stats */
     .stat { text-align: center; }
     .stat .num { font-size: 34px; font-weight: 800; color: var(--accent); }
     .stat .label { color: var(--text-muted); font-size: 13px; }
@@ -98,7 +72,6 @@
     .daily-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
     .progress-bar { background: #e2e8f0; border-radius: 999px; height: 8px; overflow: hidden; margin-top: 8px; }
     .progress-bar > div { background: linear-gradient(90deg, var(--accent), var(--accent-2)); height: 100%; transition: width .4s; }
-
     .task-list { list-style: none; }
     .task-item { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 12px; background: #f8fafc; margin-bottom: 12px; }
     .task-item.done { background: #ecfdf5; }
@@ -108,55 +81,40 @@
     .task-body h4 { font-size: 15px; }
     .task-body p { font-size: 13px; color: var(--text-muted); }
 
-    /* Mood */
+    /* Games & Mood */
     .mood-grid { display: flex; gap: 8px; flex-wrap: wrap; }
     .mood-btn { width: 56px; height: 56px; border-radius: 14px; border: 2px solid #e2e8f0; background: #fff; font-size: 26px; cursor: pointer; transition: all .15s; }
     .mood-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .mood-btn.selected { border-color: var(--accent); background: #eef2ff; }
-
-    /* Chart */
-    .chart { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin-top: 12px; }
-    .chart .bar { flex: 1; background: linear-gradient(180deg, var(--accent), var(--accent-2)); border-radius: 6px 6px 0 0; min-height: 4px; position: relative; }
-    .chart .bar span { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--text-muted); }
-
-    /* Contacts */
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .contact-card { text-align: center; }
-    .contact-card .icon { font-size: 40px; margin-bottom: 12px; }
-    .contact-card a { color: var(--accent); font-weight: 700; font-size: 20px; text-decoration: none; }
-
-    /* Footer */
-    .footer { background: var(--bg); color: #94a3b8; padding: 20px 24px; text-align: center; font-size: 14px; }
-    .footer a { color: var(--accent-2); text-decoration: none; }
-
-    /* Toast */
-    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--bg); color: #fff; padding: 12px 24px; border-radius: 12px; font-size: 14px; z-index: 100; transition: transform .3s; box-shadow: var(--shadow); }
-    .toast.show { transform: translateX(-50%) translateY(0); }
-
-    /* Games */
-    .game { text-align: center; padding: 12px 0; }
     .game-question { font-size: 18px; font-weight: 700; margin: 16px 0; }
-    .game-options { display: grid; gap: 12px; max-width: 420px; margin: 0 auto; }
+    .game-options { display: grid; gap: 12px; }
     .game-option { padding: 14px 18px; border-radius: 12px; border: 2px solid #e2e8f0; background: #fff; cursor: pointer; font-size: 15px; text-align: left; transition: all .15s; }
     .game-option:hover { border-color: var(--accent); }
     .game-option.correct { border-color: var(--ok); background: #ecfdf5; }
     .game-option.wrong { border-color: var(--danger); background: #fef2f2; }
-    .game-feedback { margin-top: 16px; font-weight: 600; min-height: 24px; }
-    .game-feedback.ok { color: var(--ok); }
-    .game-feedback.err { color: var(--danger); }
-
     .breathe-stage { display: grid; place-items: center; height: 260px; margin: 20px 0; }
     .breathe-circle { width: 140px; height: 140px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 16px; transition: transform 4s ease-in-out; box-shadow: 0 0 40px rgba(99, 102, 241, .4); }
     .breathe-circle.inhale { transform: scale(1.6); }
     .breathe-circle.exhale { transform: scale(1); }
-
     .sort-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
     .sort-col { background: #f8fafc; border-radius: 12px; padding: 12px; min-height: 180px; }
-    .sort-col h4 { font-size: 14px; margin-bottom: 8px; text-align: center; }
     .sort-chip { display: block; width: 100%; padding: 10px; margin-bottom: 8px; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; cursor: pointer; font-size: 14px; }
-    .sort-chip:hover { border-color: var(--accent); }
 
-    /* Mobile */
+    /* Contacts & Footer */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .contact-card { text-align: center; }
+    .contact-card .icon { font-size: 40px; margin-bottom: 12px; }
+    .contact-card a { color: var(--accent); font-weight: 700; font-size: 20px; text-decoration: none; }
+    .footer { background: var(--bg); color: #94a3b8; padding: 20px 24px; text-align: center; font-size: 14px; }
+    .footer a { color: var(--accent-2); text-decoration: none; }
+    .toast { position: fixed; bottom: 110px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--bg); color: #fff; padding: 12px 24px; border-radius: 12px; font-size: 14px; z-index: 1000; transition: transform .3s; box-shadow: var(--shadow); }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Screening result colors */
+    .result-box { padding: 20px; border-radius: 12px; margin-top: 16px; text-align: center; }
+    .result-ok { background: #ecfdf5; color: #065f46; border: 2px solid #10b981; }
+    .result-warn { background: #fffbeb; color: #92400e; border: 2px solid #f59e0b; }
+    .result-danger { background: #fef2f2; color: #991b1b; border: 2px solid #ef4444; }
+
     @media (max-width: 720px) {
       .hero { grid-template-columns: 1fr; }
       .hero-visual { max-width: 260px; margin: 0 auto; }
@@ -183,12 +141,15 @@
     <div class="muted">© MentalCare · Демо-проект</div>
   </footer>
 
+  <!-- Плавающая кнопка SOS -->
+  <button class="sos-btn" id="sos-btn">SOS</button>
+
   <script>
     // ============ 1. STORAGE ============
     const Store = {
-      KEY: 'mentalcare_v1',
+      KEY: 'mentalcare_v2',
       load() { try { return JSON.parse(localStorage.getItem(this.KEY)) || this.empty(); } catch { return this.empty(); } },
-      empty() { return { user: null, moodLog: [], dailyProgress: {}, achievements: [] }; },
+      empty() { return { user: null, moodLog: [], dailyProgress: {}, achievements: [], safetyPlan: {}, screeningLog: [] }; },
       save(state) { localStorage.setItem(this.KEY, JSON.stringify(state)); },
       get() { return this.load(); },
       update(fn) { const state = this.load(); fn(state); this.save(state); return state; },
@@ -203,7 +164,6 @@
         Store.update(s => { s.user = { name: name.trim(), phone: phone.trim() }; });
         return { ok: true };
       },
-      logout() { Store.update(s => { s.user = null; }); },
       current() { return Store.get().user; },
     };
 
@@ -219,23 +179,20 @@
           if (idx >= rounds.length) { onWin(); return; }
           const r = rounds[idx];
           modal.innerHTML = `
-            <div class="card" style="margin-top:20px">
-              <p class="muted">Раунд ${idx + 1} из ${rounds.length}</p>
-              <div class="game-question">${r.thought}</div>
+            <div class="card"><p class="muted">Раунд ${idx + 1} из ${rounds.length}</p><div class="game-question">${r.thought}</div>
               <div class="game-options">${r.options.map((o, i) => `<button class="game-option" data-i="${i}">${o}</button>`).join('')}</div>
-              <div class="game-feedback" id="fb"></div>
+              <div class="game-feedback" id="fb" style="margin-top:16px; font-weight:600;"></div>
               <button class="btn btn-ghost btn-block" id="cbt-close" style="margin-top:12px">Выйти</button>
-            </div>
-          `;
+            </div>`;
           modal.querySelector('#cbt-close').onclick = onClose;
           modal.querySelectorAll('.game-option').forEach(btn => {
             btn.onclick = () => {
               const i = +btn.dataset.i; const fb = modal.querySelector('#fb');
               if (i === r.correct) {
-                btn.classList.add('correct'); fb.textContent = '✅ Верно! Это более сбалансированная мысль.'; fb.className = 'game-feedback ok';
+                btn.classList.add('correct'); fb.textContent = '✅ Верно! Это более сбалансированная мысль.'; fb.style.color = 'var(--ok)';
                 modal.querySelectorAll('.game-option').forEach(b => b.disabled = true);
                 setTimeout(() => { idx++; render(); }, 1000);
-              } else { btn.classList.add('wrong'); fb.textContent = '❌ Попробуйте ещё раз — какая мысль более реалистична?'; fb.className = 'game-feedback err'; }
+              } else { btn.classList.add('wrong'); fb.textContent = '❌ Попробуйте ещё раз.'; fb.style.color = 'var(--danger)'; }
             };
           });
         };
@@ -243,15 +200,12 @@
       },
       breathing(modal, onWin, onClose) {
         modal.innerHTML = `
-          <div class="card" style="margin-top:20px">
-            <h2>Дыхание 4-7-8</h2>
-            <p class="muted">Вдох 4 сек — задержка 7 сек — выдох 8 сек. Сделайте 3 цикла.</p>
+          <div class="card"><h2>Дыхание 4-7-8</h2><p class="muted">Вдох 4 сек — задержка 7 сек — выдох 8 сек. Сделайте 3 цикла.</p>
             <div class="breathe-stage"><div class="breathe-circle" id="bcircle">Готовы?</div></div>
             <p class="muted" id="bstatus" style="text-align:center">Нажмите «Начать»</p>
             <button class="btn btn-primary btn-block" id="bstart" style="margin-top:12px">Начать</button>
-            <button class="btn btn-ghost btn-block" id="bclose" style="margin-top:8px">Выйти</button>
-          </div>
-        `;
+            <button class="btn btn-ghost btn-block" id="bclose" style="margin-top:8px">Закрыть</button>
+          </div>`;
         const circle = modal.querySelector('#bcircle'); const status = modal.querySelector('#bstatus');
         const startBtn = modal.querySelector('#bstart'); const closeBtn = modal.querySelector('#bclose');
         closeBtn.onclick = onClose; let cycles = 0, timer;
@@ -275,32 +229,173 @@
           { text: 'Грусть', type: 'hard' }, { text: 'Благодарность', type: 'easy' },
         ].sort(() => Math.random() - 0.5);
         modal.innerHTML = `
-          <div class="card" style="margin-top:20px">
-            <h2>Сортировка эмоций</h2>
-            <p class="muted">Определите, что это эмоция, а что — состояние спокойствия.</p>
+          <div class="card"><h2>Сортировка эмоций</h2><p class="muted">Определите, что это эмоция, а что — состояние спокойствия.</p>
             <div id="sort-pool" style="margin-top:12px">${items.map((it, i) => `<button class="sort-chip" data-i="${i}" data-type="${it.type}">${it.text}</button>`).join('')}</div>
-            <div class="sort-grid">
-              <div class="sort-col" data-col="hard"><h4>💭 Эмоция</h4></div>
-              <div class="sort-col" data-col="easy"><h4>🌿 Спокойствие</h4></div>
-            </div>
-            <div class="game-feedback" id="sort-fb"></div>
+            <div class="sort-grid"><div class="sort-col" data-col="hard"><h4>💭 Эмоция</h4></div><div class="sort-col" data-col="easy"><h4>🌿 Спокойствие</h4></div></div>
+            <div class="game-feedback" id="sort-fb" style="margin-top:12px;"></div>
             <button class="btn btn-ghost btn-block" id="sort-close" style="margin-top:12px">Выйти</button>
-          </div>
-        `;
+          </div>`;
         const fb = modal.querySelector('#sort-fb'); let placed = 0;
         modal.querySelector('#sort-close').onclick = onClose;
         modal.querySelectorAll('.sort-chip').forEach(chip => {
           chip.onclick = () => {
             const type = chip.dataset.type; modal.querySelector(`[data-col="${type}"]`).appendChild(chip);
-            chip.disabled = true; chip.classList.add('correct'); placed++;
-            fb.textContent = `✅ ${chip.textContent} → ${type === 'hard' ? 'эмоция' : 'спокойствие'}`; fb.className = 'game-feedback ok';
+            chip.disabled = true; chip.style.border = '2px solid var(--ok)'; placed++;
+            fb.textContent = `✅ ${chip.textContent} → ${type === 'hard' ? 'эмоция' : 'спокойствие'}`; fb.style.color = 'var(--ok)';
             if (placed === items.length) setTimeout(onWin, 600);
           };
         });
       },
     };
 
-    // ============ 4. DAILY ============
+    // ============ 4. SOS & SCREENING ============
+    const Crisis = {
+      openSOS() {
+        const modal = document.getElementById('task-modal') || document.getElementById('app');
+        const overlay = document.createElement('div');
+        overlay.style.cssText = 'position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(15,23,42,0.8); z-index:1000; display:flex; align-items:center; justify-content:center; padding:20px; overflow-y:auto;';
+        overlay.innerHTML = `
+          <div class="card" style="max-width:500px; width:100%; position:relative;">
+            <h2 style="color:var(--danger);">🆘 Вам нужна помощь?</h2>
+            <p class="muted" style="margin-bottom:20px;">Выберите, что поможет вам прямо сейчас.</p>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <button class="btn btn-primary btn-block" id="sos-breath">🌬️ Дыхание 4-7-8 (успокоить пульс)</button>
+              <button class="btn btn-ghost btn-block" id="sos-ground">🌍 Техника заземления (5-4-3-2-1)</button>
+              <a href="tel:1475" class="btn btn-danger btn-block" style="text-decoration:none;">☎ Позвонить в колл-центр 1475</a>
+              <button class="btn btn-ghost btn-block" id="sos-close" style="margin-top:12px;">Закрыть</button>
+            </div>
+          </div>`;
+        document.body.appendChild(overlay);
+        const close = () => overlay.remove();
+        overlay.querySelector('#sos-close').onclick = close;
+        
+        overlay.querySelector('#sos-breath').onclick = () => {
+          overlay.querySelector('.card').innerHTML = '<div id="sos-game-container"></div>';
+          Games.breathing(overlay.querySelector('#sos-game-container'), () => { App.toast('✅ Вы справились!'); close(); }, close);
+        };
+        overlay.querySelector('#sos-ground').onclick = () => {
+          overlay.querySelector('.card').innerHTML = `
+            <h2 style="margin-bottom:16px;">Техника заземления</h2>
+            <p style="font-size:16px; line-height:1.6; margin-bottom:16px;">Назовите вслух или про себя:</p>
+            <ul style="font-size:16px; line-height:1.8; margin-left:20px; margin-bottom:20px;">
+              <li><strong>5</strong> вещей, которые вы <em>видите</em> прямо сейчас.</li>
+              <li><strong>4</strong> вещи, которые вы можете <em>потрогать</em>.</li>
+              <li><strong>3</strong> звука, которые вы <em>слышите</em>.</li>
+              <li><strong>2</strong> запаха, которые вы можете <em>ощутить</em>.</li>
+              <li><strong>1</strong> вкус во рту (или сделайте глоток воды).</li>
+            </ul>
+            <button class="btn btn-primary btn-block" id="ground-done">Я справился(ась)</button>
+            <button class="btn btn-ghost btn-block" id="ground-close" style="margin-top:8px;">Вернуться назад</button>
+          `;
+          overlay.querySelector('#ground-done').onclick = () => { App.toast('✅ Отлично!'); close(); };
+          overlay.querySelector('#ground-close').onclick = close;
+        };
+      },
+
+      renderScreening(app) {
+        const questions = [
+          "Чувство нервозности, тревоги или взвинченности.",
+          "Невозможность остановить или контролировать беспокойство.",
+          "Слишком сильное беспокойство по разным поводам.",
+          "Трудности с расслаблением.",
+          "Такое беспокойство, что трудно усидеть на месте.",
+          "Легкость возникновения раздражения или озлобленности.",
+          "Чувство страха, будто может случиться что-то ужасное."
+        ];
+        const options = [
+          { label: 'Совсем не беспокоило', val: 0 },
+          { label: 'Несколько дней', val: 1 },
+          { label: 'Более половины дней', val: 2 },
+          { label: 'Почти каждый день', val: 3 }
+        ];
+
+        app.innerHTML = `
+          <div class="daily-header"><div><h1 style="font-size:24px">Скрининг тревожности (GAD-7)</h1><p class="muted">Как часто за последние 2 недели вас беспокоили следующие проблемы?</p></div><a href="#/cabinet" class="btn btn-ghost">← В кабинет</a></div>
+          <div class="card" style="margin-top:20px;" id="gad-form">
+            ${questions.map((q, i) => `
+              <div class="form-group" style="margin-bottom:24px; border-bottom:1px solid #e2e8f0; padding-bottom:16px;">
+                <label style="font-size:16px; margin-bottom:12px;">${i+1}. ${q}</label>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  ${options.map(o => `<label style="font-weight:normal; display:flex; gap:8px; align-items:center; cursor:pointer;"><input type="radio" name="q${i}" value="${o.val}"> ${o.label}</label>`).join('')}
+                </div>
+              </div>
+            `).join('')}
+            <button class="btn btn-primary btn-block" id="gad-submit" style="margin-top:16px;">Узнать результат</button>
+          </div>
+          <div id="gad-result"></div>
+        `;
+
+        app.querySelector('#gad-submit').onclick = () => {
+          let total = 0, answered = 0;
+          for (let i = 0; i < 7; i++) {
+            const val = app.querySelector(`input[name="q${i}"]:checked`);
+            if (val) { total += parseInt(val.value); answered++; }
+          }
+          if (answered < 7) return App.toast('Пожалуйста, ответьте на все вопросы');
+
+          let resClass, resText, resAdvice;
+          if (total < 5) { resClass = 'result-ok'; resText = 'Низкий уровень тревожности'; resAdvice = 'Ваше состояние в пределах нормы. Продолжайте выполнять ежедневные практики.'; }
+          else if (total < 10) { resClass = 'result-warn'; resText = 'Умеренный уровень тревожности'; resAdvice = 'Рекомендуем обратить внимание на отдых, сон и дыхательные практики. Если состояние не улучшается — обратитесь к психологу.'; }
+          else if (total < 15) { resClass = 'result-danger'; resText = 'Высокий уровень тревожности'; resAdvice = 'Рекомендуем обратиться к специалисту. Вы можете позвонить на бесплатную линию 1475 для консультации.'; }
+          else { resClass = 'result-danger'; resText = 'Сильная тревожность'; resAdvice = 'Пожалуйста, не оставайтесь один на один с этим. Позвоните на 1475 или обратитесь к врачу.'; }
+
+          Store.update(s => {
+            s.screeningLog.push({ date: new Date().toISOString(), score: total });
+          });
+
+          app.querySelector('#gad-form').style.display = 'none';
+          app.querySelector('#gad-result').innerHTML = `
+            <div class="card result-box ${resClass}">
+              <h2 style="color:inherit;">Результат: ${total} из 21</h2>
+              <p style="font-size:18px; font-weight:600; margin:8px 0;">${resText}</p>
+              <p>${resAdvice}</p>
+              ${total >= 10 ? `<a href="tel:1475" class="btn btn-danger btn-block" style="margin-top:16px; text-decoration:none;">☎ Позвонить 1475</a>` : ''}
+              <a href="#/cabinet" class="btn btn-ghost btn-block" style="margin-top:12px;">Вернуться в кабинет</a>
+            </div>
+          `;
+          window.scrollTo(0,0);
+        };
+      },
+
+      renderSafetyPlan(app) {
+        const plan = Store.get().safetyPlan || {};
+        app.innerHTML = `
+          <div class="daily-header"><div><h1 style="font-size:24px">Мой план безопасности</h1><p class="muted">Заполните этот план в спокойном состоянии, чтобы использовать его в трудную минуту.</p></div><a href="#/cabinet" class="btn btn-ghost">← В кабинет</a></div>
+          <div class="card" style="margin-top:20px;">
+            <div class="form-group">
+              <label>1. Мои признаки приближения кризиса (например: «Я перестаю отвечать на сообщения»)</label>
+              <textarea id="sp-triggers" rows="3">${plan.triggers || ''}</textarea>
+            </div>
+            <div class="form-group">
+              <label>2. Что мне помогает (люди, места, действия)</label>
+              <textarea id="sp-coping" rows="3">${plan.coping || ''}</textarea>
+            </div>
+            <div class="form-group">
+              <label>3. Мой близкий человек (Имя и телефон)</label>
+              <input id="sp-contact" value="${plan.contact || ''}" placeholder="Например: Аня +7 700 123 45 67">
+            </div>
+            <div class="form-group">
+              <label>4. Профессиональная помощь</label>
+              <input id="sp-pro" value="${plan.pro || ''}" placeholder="Мой психолог, или: 1475 (Колл-центр)">
+            </div>
+            <button class="btn btn-primary btn-block" id="sp-save">Сохранить план</button>
+          </div>
+        `;
+        app.querySelector('#sp-save').onclick = () => {
+          Store.update(s => {
+            s.safetyPlan = {
+              triggers: app.querySelector('#sp-triggers').value,
+              coping: app.querySelector('#sp-coping').value,
+              contact: app.querySelector('#sp-contact').value,
+              pro: app.querySelector('#sp-pro').value,
+            };
+          });
+          App.toast('✅ План безопасности сохранен');
+        };
+      }
+    };
+
+    // ============ 5. DAILY ============
     const Daily = {
       tasks: [
         { id: 'mood', icon: '😊', title: 'Чек-ин настроения', desc: '10 сек — отметьте эмоцию' },
@@ -339,20 +434,18 @@
         const handlers = { mood: () => this.taskMood(modal, close), cbt: () => this.taskCBT(modal, close), breath: () => this.taskBreath(modal, close), game: () => this.taskGame(modal, close), gratitude: () => this.taskGratitude(modal, close) };
         handlers[id]?.();
       },
-      complete(id, extra = {}) {
+      complete(id) {
         const today = Store.todayKey();
         Store.update(s => {
           s.dailyProgress[today] = s.dailyProgress[today] || {}; s.dailyProgress[today][id] = true;
           const done = Object.values(s.dailyProgress[today]).filter(Boolean).length;
           if (done === 5 && !s.achievements.includes('first-day')) s.achievements.push('first-day');
-          if (id === 'cbt' && !s.achievements.includes('cbt-master')) s.achievements.push('cbt-master');
-          if (id === 'breath' && !s.achievements.includes('breath-master')) s.achievements.push('breath-master');
         });
         App.toast('✓ Задача выполнена'); location.hash = '#/daily';
       },
       taskMood(modal, close) {
         const moods = ['😢','😕','😐','🙂','😄'];
-        modal.innerHTML = `<div class="card" style="margin-top:20px"><h2>Как вы себя чувствуете?</h2><div class="mood-grid" style="margin:16px 0">${moods.map((m, i) => `<button class="mood-btn" data-mood="${i+1}">${m}</button>`).join('')}</div><button class="btn btn-ghost btn-block" id="mood-cancel">Отмена</button></div>`;
+        modal.innerHTML = `<div class="card"><h2>Как вы себя чувствуете?</h2><div class="mood-grid" style="margin:16px 0">${moods.map((m, i) => `<button class="mood-btn" data-mood="${i+1}">${m}</button>`).join('')}</div><button class="btn btn-ghost btn-block" id="mood-cancel">Отмена</button></div>`;
         modal.querySelector('#mood-cancel').onclick = close;
         modal.querySelectorAll('.mood-btn').forEach(btn => {
           btn.onclick = () => { Store.update(s => { s.moodLog.push({ date: new Date().toISOString(), mood: +btn.dataset.mood }); s.moodLog = s.moodLog.slice(-90); }); this.complete('mood'); close(); };
@@ -362,13 +455,13 @@
       taskBreath(modal, close) { Games.breathing(modal, () => this.complete('breath'), close); },
       taskGame(modal, close) { Games.sortEmotions(modal, () => this.complete('game'), close); },
       taskGratitude(modal, close) {
-        modal.innerHTML = `<div class="card" style="margin-top:20px"><h2>Одна хорошая вещь</h2><p class="muted">Что сегодня порадовало?</p><div class="form-group" style="margin-top:12px"><input id="gratitude-input" placeholder="Например: тёплый разговор с другом" maxlength="120" /></div><button class="btn btn-primary btn-block" id="gratitude-save">Сохранить</button><button class="btn btn-ghost btn-block" id="gratitude-cancel" style="margin-top:8px">Отмена</button></div>`;
+        modal.innerHTML = `<div class="card"><h2>Одна хорошая вещь</h2><p class="muted">Что сегодня порадовало?</p><div class="form-group" style="margin-top:12px"><input id="gratitude-input" placeholder="Например: тёплый разговор с другом" maxlength="120" /></div><button class="btn btn-primary btn-block" id="gratitude-save">Сохранить</button><button class="btn btn-ghost btn-block" id="gratitude-cancel" style="margin-top:8px">Отмена</button></div>`;
         modal.querySelector('#gratitude-cancel').onclick = close;
         modal.querySelector('#gratitude-save').onclick = () => { if (!modal.querySelector('#gratitude-input').value.trim()) return; this.complete('gratitude'); close(); };
       },
     };
 
-    // ============ 5. DASHBOARD ============
+    // ============ 6. DASHBOARD ============
     const Dashboard = {
       render(container) {
         const user = Auth.current(); if (!user) { location.hash = '#/login'; return; }
@@ -384,19 +477,35 @@
             <div class="card stat"><div class="num">${doneCount}</div><div class="label">задач сегодня</div></div>
             <div class="card stat"><div class="num">${state.achievements.length}</div><div class="label">достижений</div></div>
           </div>
+          <div class="dash-grid" style="margin-top:20px;">
+             <div class="card">
+                <h3>🛡️ Мой план безопасности</h3>
+                <p class="muted" style="margin-bottom:12px;">Запишите свои триггеры и контакты для экстренной помощи.</p>
+                <a href="#/safety-plan" class="btn btn-ghost btn-block" style="justify-content:center;">Открыть план</a>
+             </div>
+             <div class="card">
+                <h3>📊 Скрининг (GAD-7)</h3>
+                <p class="muted" style="margin-bottom:12px;">Проверьте уровень тревожности за последние 2 недели.</p>
+                <a href="#/screening" class="btn btn-ghost btn-block" style="justify-content:center;">Пройти тест</a>
+             </div>
+          </div>
           <div class="card" style="margin-top:20px"><h2>График настроения (7 дней)</h2>${this.renderChart(state.moodLog)}</div>
         `;
       },
       renderChart(log) {
         if (!log.length) return `<p class="muted">Пока нет данных — начните с чек-ина.</p>`;
         const last7 = log.slice(-7);
-        return `<div class="chart">${last7.map(e => { const height = (e.mood / 5) * 100; const d = new Date(e.date).toLocaleDateString('ru', { weekday: 'short' }); return `<div class="bar" style="height:${height}%"><span>${d}</span></div>`; }).join('')}</div><div style="height:24px"></div>`;
+        return `<div style="display:flex; align-items:flex-end; gap:8px; height:120px; margin-top:12px;">${last7.map(e => { const height = (e.mood / 5) * 100; const d = new Date(e.date).toLocaleDateString('ru', { weekday: 'short' }); return `<div style="flex:1; background:linear-gradient(180deg, var(--accent), var(--accent-2)); border-radius:6px 6px 0 0; min-height:4px; position:relative; height:${height}%;"><span style="position:absolute; bottom:-20px; left:0; right:0; text-align:center; font-size:11px; color:var(--text-muted);">${d}</span></div>`; }).join('')}</div><div style="height:24px"></div>`;
       },
     };
 
-    // ============ 6. APP (ROUTER) ============
+    // ============ 7. APP (ROUTER) ============
     const App = {
-      init() { window.addEventListener('hashchange', () => this.render()); this.render(); },
+      init() {
+        window.addEventListener('hashchange', () => this.render());
+        document.getElementById('sos-btn').onclick = Crisis.openSOS;
+        this.render();
+      },
       render() {
         const route = location.hash.slice(2) || 'home'; const app = document.getElementById('app');
         document.querySelectorAll('[data-nav]').forEach(a => { a.style.color = a.dataset.nav === route ? '#fff' : ''; });
@@ -407,6 +516,8 @@
           case 'cabinet': Dashboard.render(app); break;
           case 'daily': Daily.render(app); break;
           case 'contacts': this.renderContacts(app); break;
+          case 'screening': Crisis.renderScreening(app); break;
+          case 'safety-plan': Crisis.renderSafetyPlan(app); break;
           default: this.renderHome(app);
         }
         window.scrollTo(0, 0);
@@ -421,7 +532,7 @@
           </section>
           <section class="dash-grid" style="margin-top:32px">
             <div class="card"><h3>🎯 Один день = один блок</h3><p class="muted">Чек-ин, КПТ-упражнение, дыхание, мини-игра и дневник.</p></div>
-            <div class="card"><h3>🔒 Конфиденциально</h3><p class="muted">Данные хранятся локально в вашем браузере.</p></div>
+            <div class="card"><h3>🆘 Кнопка SOS</h3><p class="muted">Мгновенная помощь в трудную минуту: дыхание и звонок на 1475.</p></div>
             <div class="card"><h3>☎️ Колл-центр 1475</h3><p class="muted">Круглосуточная поддержка бесплатно.</p></div>
           </section>
         `;
