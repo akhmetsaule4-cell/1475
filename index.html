@@ -171,8 +171,31 @@
     const Games = {
       catchThought(modal, onWin, onClose) {
         const rounds = [
-          { thought: '«Я всё испортил на встрече, я неудачник»', options: ['На встрече была одна ошибка — это не определяет меня', 'Я неудачник во всём', 'Мне нужно больше никогда не встречаться с людьми'], correct: 0 },
-          { thought: '«Если я не сдам этот экзамен, жизнь закончена»', options: ['Экзамен — единственное, что важно', 'Провал неприятен, но я смогу пересдать и двигаться дальше', 'Я должен сдать с первого раза любой ценой'], correct: 1 }
+          { 
+            thought: '«Я опоздал на важную встречу, весь день испорчен»', 
+            options: ['Опоздание — неприятно, но я могу извиниться и продолжить день', 'День окончательно испорчен', 'Я должен был выйти на два часа раньше'], 
+            correct: 0 
+          },
+          { 
+            thought: '«Начальник сделал замечание, значит меня точно уволят»', 
+            options: ['Замечание — это просто обратная связь, я могу исправить ошибку', 'Я точно потеряю работу', 'Мне нужно уволиться прямо сейчас, пока не уволили'], 
+            correct: 0 
+          },
+          { 
+            thought: '«Друг не ответил на сообщение, значит он меня ненавидит»', 
+            options: ['Возможно, он просто занят или не видел сообщения', 'Он меня ненавидит', 'Мне больше не стоит никому писать'], 
+            correct: 0 
+          },
+          { 
+            thought: '«Я сделал ошибку в отчете, я полный неудачник»', 
+            options: ['Все ошибаются, я исправлю отчет и пойду дальше', 'Я неудачник во всём', 'Мне нельзя больше доверять никакую работу'], 
+            correct: 0 
+          },
+          { 
+            thought: '«Я слишком устал, чтобы что-то делать, я ленивый»', 
+            options: ['Усталость — это сигнал организма, мне нужен отдых', 'Я ленивый и бесполезный', 'Я должен работать на износ, пока не упаду'], 
+            correct: 0 
+          }
         ];
         let idx = 0;
         const render = () => {
@@ -225,13 +248,14 @@
       sortEmotions(modal, onWin, onClose) {
         const items = [
           { text: 'Тревога', type: 'hard' }, { text: 'Радость', type: 'easy' },
-          { text: 'Раздражение', type: 'hard' }, { text: 'Спокойствие', type: 'easy' },
-          { text: 'Грусть', type: 'hard' }, { text: 'Благодарность', type: 'easy' },
+          { text: 'Выгорание', type: 'hard' }, { text: 'Спокойствие', type: 'easy' },
+          { text: 'Апатия', type: 'hard' }, { text: 'Благодарность', type: 'easy' },
+          { text: 'Раздражение', type: 'hard' }, { text: 'Вдохновение', type: 'easy' }
         ].sort(() => Math.random() - 0.5);
         modal.innerHTML = `
-          <div class="card"><h2>Сортировка эмоций</h2><p class="muted">Определите, что это эмоция, а что — состояние спокойствия.</p>
+          <div class="card"><h2>Сортировка состояний</h2><p class="muted">Определите, что требует внимания и помощи, а что — ресурсное состояние.</p>
             <div id="sort-pool" style="margin-top:12px">${items.map((it, i) => `<button class="sort-chip" data-i="${i}" data-type="${it.type}">${it.text}</button>`).join('')}</div>
-            <div class="sort-grid"><div class="sort-col" data-col="hard"><h4>💭 Эмоция</h4></div><div class="sort-col" data-col="easy"><h4>🌿 Спокойствие</h4></div></div>
+            <div class="sort-grid"><div class="sort-col" data-col="hard"><h4>💭 Тяжелое чувство</h4></div><div class="sort-col" data-col="easy"><h4>🌿 Ресурс</h4></div></div>
             <div class="game-feedback" id="sort-fb" style="margin-top:12px;"></div>
             <button class="btn btn-ghost btn-block" id="sort-close" style="margin-top:12px">Выйти</button>
           </div>`;
@@ -241,7 +265,7 @@
           chip.onclick = () => {
             const type = chip.dataset.type; modal.querySelector(`[data-col="${type}"]`).appendChild(chip);
             chip.disabled = true; chip.style.border = '2px solid var(--ok)'; placed++;
-            fb.textContent = `✅ ${chip.textContent} → ${type === 'hard' ? 'эмоция' : 'спокойствие'}`; fb.style.color = 'var(--ok)';
+            fb.textContent = `✅ ${chip.textContent} → ${type === 'hard' ? 'требует внимания' : 'ресурс'}`; fb.style.color = 'var(--ok)';
             if (placed === items.length) setTimeout(onWin, 600);
           };
         });
@@ -251,7 +275,6 @@
     // ============ 4. SOS & SCREENING ============
     const Crisis = {
       openSOS() {
-        const modal = document.getElementById('task-modal') || document.getElementById('app');
         const overlay = document.createElement('div');
         overlay.style.cssText = 'position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(15,23,42,0.8); z-index:1000; display:flex; align-items:center; justify-content:center; padding:20px; overflow-y:auto;';
         overlay.innerHTML = `
@@ -339,9 +362,7 @@
           else if (total < 15) { resClass = 'result-danger'; resText = 'Высокий уровень тревожности'; resAdvice = 'Рекомендуем обратиться к специалисту. Вы можете позвонить на бесплатную линию 1475 для консультации.'; }
           else { resClass = 'result-danger'; resText = 'Сильная тревожность'; resAdvice = 'Пожалуйста, не оставайтесь один на один с этим. Позвоните на 1475 или обратитесь к врачу.'; }
 
-          Store.update(s => {
-            s.screeningLog.push({ date: new Date().toISOString(), score: total });
-          });
+          Store.update(s => { s.screeningLog.push({ date: new Date().toISOString(), score: total }); });
 
           app.querySelector('#gad-form').style.display = 'none';
           app.querySelector('#gad-result').innerHTML = `
@@ -401,7 +422,7 @@
         { id: 'mood', icon: '😊', title: 'Чек-ин настроения', desc: '10 сек — отметьте эмоцию' },
         { id: 'cbt', icon: '🧠', title: 'Поймай мысль', desc: 'КПТ-упражнение в игровой форме' },
         { id: 'breath', icon: '🌬️', title: 'Дыхание 4-7-8', desc: '60 сек — успокойте нервную систему' },
-        { id: 'game', icon: '🎮', title: 'Сортировка эмоций', desc: 'Мини-игра на осознанность' },
+        { id: 'game', icon: '🎮', title: 'Сортировка состояний', desc: 'Мини-игра на осознанность' },
         { id: 'gratitude', icon: '📝', title: 'Дневник благодарности', desc: 'Одна строка — что было хорошо' },
       ],
       render(container) {
