@@ -11,28 +11,28 @@
       --bg: #0f172a; 
       --bg-soft: #1e293b; 
       --card: #ffffff; 
-      --text: #1e293b; /* Сделали основной текст почти черным */
-      --text-muted: #475569; /* Сделали серый текст намного темнее и контрастнее */
+      --text: #1e293b; 
+      --text-muted: #475569; 
       --accent: #6366f1; 
       --accent-2: #22d3ee;
       --ok: #10b981; 
       --warn: #f59e0b; 
       --danger: #ef4444;
       --radius: 16px; 
-      --shadow: 0 10px 30px rgba(15, 23, 42, .08); /* Тень стала мягче и глубже */
+      --shadow: 0 10px 30px rgba(15, 23, 42, .08); 
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
     body { 
       font-family: var(--font); 
-      background: #f8fafc; /* Чуть более светлый фон для контраста с белыми карточками */
+      background: #f8fafc; 
       color: var(--text); 
       display: flex; 
       flex-direction: column; 
       min-height: 100vh; 
-      font-size: 16px; /* Увеличен базовый размер шрифта */
-      line-height: 1.6; /* Больше воздуха между строками */
+      font-size: 16px; 
+      line-height: 1.6; 
     }
 
     /* ============ HEADER & НАВИГАЦИЯ ============ */
@@ -74,7 +74,28 @@
     .hero h1 span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .hero p { color: var(--text-muted); font-size: 18px; margin-bottom: 28px; line-height: 1.6; }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .hero-visual { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius: 24px; aspect-ratio: 1 / 1; display: grid; place-items: center; color: #fff; font-size: 90px; box-shadow: var(--shadow); }
+    
+    /* Обновленная картинка на главной вместо "гнома" */
+    .hero-visual { 
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); 
+      border-radius: 24px; 
+      aspect-ratio: 1 / 1; 
+      display: grid; 
+      place-items: center; 
+      color: #fff; 
+      box-shadow: var(--shadow); 
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-visual svg {
+      animation: float 6s ease-in-out infinite;
+      opacity: 0.95;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(3deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
     
     .card { background: var(--card); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
     .card + .card { margin-top: 20px; }
@@ -172,7 +193,8 @@
       .hero { grid-template-columns: 1fr; text-align: center; padding-top: 10px; }
       .hero h1 { font-size: 32px; }
       .hero p { font-size: 16px; }
-      .hero-visual { max-width: 220px; margin: 0 auto; font-size: 70px; }
+      .hero-visual { max-width: 220px; margin: 0 auto; }
+      .hero-visual svg { width: 100px; height: 100px; }
       .hero-actions { justify-content: center; }
       .dash-grid { grid-template-columns: 1fr; }
       .sort-grid { grid-template-columns: 1fr; }
@@ -186,7 +208,7 @@
 <body>
 
   <header class="header">
-    <a href="#/" class="logo"><span>🧠 DailyBalance</span></a>
+    <a href="#/" class="logo"><span>🌿 DailyBalance</span></a>
     <nav id="main-nav">
       <a href="#/" class="nav-link" data-nav="home">🏠 Главная</a>
       <a href="#/cabinet" class="nav-link" data-nav="cabinet">👤 Кабинет</a>
@@ -597,7 +619,13 @@
                 ${user ? `<a href="#/cabinet" class="btn btn-primary" style="font-size: 18px;">Открыть кабинет →</a>` : `<a href="#/register" class="btn btn-primary" style="font-size: 18px;">Начать бесплатно</a><a href="#/login" class="btn btn-ghost" style="font-size: 18px;">Войти</a>`}
               </div>
             </div>
-            <div class="hero-visual">🧘</div>
+            <div class="hero-visual">
+              <!-- Вместо гнома теперь красивая SVG-иконка листа -->
+              <svg width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+              </svg>
+            </div>
           </section>
           <section class="dash-grid" style="margin-top:32px">
             <div class="card">
