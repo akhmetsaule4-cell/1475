@@ -20,16 +20,9 @@
 
     /* ============ HEADER & НАВИГАЦИЯ ============ */
     .header { 
-      background: var(--bg); 
-      color: #fff; 
-      padding: 16px 32px; 
-      display: flex; 
-      justify-content: space-between; 
-      align-items: center; 
-      position: sticky; 
-      top: 0; 
-      z-index: 50; 
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      background: var(--bg); color: #fff; padding: 16px 32px; 
+      display: flex; justify-content: space-between; align-items: center; 
+      position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
     }
     .logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 20px; }
     .header nav { display: flex; align-items: center; gap: 8px; }
@@ -42,10 +35,12 @@
     .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
     .nav-link.active { color: #fff; background: var(--accent); box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4); }
     
+    /* Кнопка звонка 1475 */
     .call-btn { 
       background: var(--accent); color: #fff !important; padding: 10px 20px; 
       border-radius: 10px; font-weight: 700; text-decoration: none; margin-left: 8px;
       transition: all 0.2s; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+      display: flex; align-items: center; gap: 6px;
     }
     .call-btn:hover { background: #4f46e5; transform: translateY(-1px); }
 
@@ -74,12 +69,11 @@
     .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
     .dash-grid .card { display: flex; flex-direction: column; justify-content: space-between; }
 
-    /* Video Embeds */
-    .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; margin-top: 12px; background: #000; }
-    .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    /* Audio Players */
+    audio { width: 100%; border-radius: 8px; outline: none; }
 
     /* Buttons & Forms */
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 12px; border: none; cursor: pointer; font-size: 15px; font-weight: 600; transition: transform .1s ease, opacity .2s; text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 12px; border: none; cursor: pointer; font-size: 15px; font-weight: 600; transition: transform .1s ease, opacity .2s; text-decoration: none; text-align: center;}
     .btn:active { transform: scale(.97); }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-ghost { background: transparent; color: var(--text); border: 1px solid #cbd5e1; }
@@ -143,7 +137,7 @@
     .contact-card a { color: var(--accent); font-weight: 700; font-size: 20px; text-decoration: none; }
     
     .footer { background: var(--bg); color: #94a3b8; padding: 24px; text-align: center; font-size: 14px; }
-    .footer a { color: var(--accent-2); text-decoration: none; }
+    .footer a { color: var(--accent-2); text-decoration: none; font-weight: bold; }
     
     .toast { position: fixed; bottom: 110px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--bg); color: #fff; padding: 12px 24px; border-radius: 12px; font-size: 14px; z-index: 1000; transition: transform .3s; box-shadow: var(--shadow); }
     .toast.show { transform: translateX(-50%) translateY(0); }
@@ -177,6 +171,7 @@
       <a href="#/cabinet" class="nav-link" data-nav="cabinet">👤 Кабинет</a>
       <a href="#/sounds" class="nav-link" data-nav="sounds">🎵 Звуки</a>
       <a href="#/contacts" class="nav-link" data-nav="contacts">✉️ Контакты</a>
+      <!-- Кнопка звонка 1475 -->
       <a href="tel:1475" class="call-btn">☎ 1475</a>
     </nav>
   </header>
@@ -184,7 +179,7 @@
   <main id="app"></main>
 
   <footer class="footer">
-    <div><strong>Колл-центр: <a href="tel:1475">1475</a></strong> — круглосуточно, бесплатно</div>
+    <div>Служба поддержки: <a href="tel:1475">1475</a> — круглосуточно, бесплатно</div>
     <div class="muted" style="margin-top:8px;">© DailyBalance · Демо-проект</div>
   </footer>
 
@@ -331,6 +326,7 @@
             <div style="display:flex; flex-direction:column; gap:12px;">
               <button class="btn btn-primary btn-block" id="sos-breath">🌬️ Дыхание 4-7-8 (успокоить пульс)</button>
               <button class="btn btn-ghost btn-block" id="sos-ground">🌍 Техника заземления (5-4-3-2-1)</button>
+              <!-- Кликабельная кнопка 1475 -->
               <a href="tel:1475" class="btn btn-danger btn-block" style="text-decoration:none;">☎ Позвонить в колл-центр 1475</a>
               <button class="btn btn-ghost btn-block" id="sos-close" style="margin-top:12px;">Закрыть</button>
             </div>
@@ -417,6 +413,7 @@
               <h2 style="color:inherit;">Результат: ${total} из 21</h2>
               <p style="font-size:18px; font-weight:600; margin:8px 0;">${resText}</p>
               <p>${resAdvice}</p>
+              <!-- Кнопка 1475 при высокой тревожности -->
               ${total >= 10 ? `<a href="tel:1475" class="btn btn-danger btn-block" style="margin-top:16px; text-decoration:none;">☎ Позвонить 1475</a>` : ''}
               <a href="#/cabinet" class="btn btn-ghost btn-block" style="margin-top:12px;">Вернуться в кабинет</a>
             </div>
@@ -467,7 +464,7 @@
     const Daily = {
       tasks: [
         { id: 'mood', icon: '😊', title: 'Чек-ин настроения', desc: '10 сек — отметьте эмоцию' },
-        { id: 'cbt', icon: '🧠', title: 'Поймай мысль', desc: 'КПТ-упражнение в игровой форме' },
+        { id: 'cbt', icon: '🧠', title: 'Поймай мысль', desc: 'Упражнение для ума в игровой форме' },
         { id: 'breath', icon: '🌬️', title: 'Дыхание 4-7-8', desc: '60 сек — успокойте нервную систему' },
         { id: 'game', icon: '🎮', title: 'Сортировка состояний', desc: 'Мини-игра на осознанность' },
         { id: 'gratitude', icon: '📝', title: 'Дневник благодарности', desc: 'Одна строка — что было хорошо' },
@@ -639,34 +636,37 @@
           <div class="daily-header">
             <div>
               <h1 style="font-size:24px">Аптечка спокойствия</h1>
-              <p class="muted">Включите звуки природы или короткую медитацию, чтобы снизить уровень тревоги и вернуться в баланс.</p>
+              <p class="muted">Включите звуки природы или медитацию (без рекламы), чтобы снизить уровень тревоги и вернуться в баланс.</p>
             </div>
             <a href="#/cabinet" class="btn btn-ghost">← В кабинет</a>
           </div>
           
           <div class="dash-grid" style="margin-top:20px">
             <div class="card">
-              <h3>🌊 Шум прибоя (10 часов)</h3>
-              <p class="muted" style="margin-bottom:12px;">Ритмичный шум волн помогает отвлечься от тревожных мыслей и мягко погружает в сон.</p>
-              <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/WHPEKLQID4U" title="Шум прибоя" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-              </div>
+              <h3>🌊 Шум прибоя</h3>
+              <p class="muted" style="margin-bottom:16px;">Ритмичный шум волн помогает отвлечься от тревожных мыслей и мягко погружает в сон.</p>
+              <audio controls loop style="width: 100%; border-radius: 8px;">
+                <source src="https://cdn.pixabay.com/audio/2022/03/10/audio_2a80d5149c.mp3" type="audio/mpeg">
+                Ваш браузер не поддерживает аудио.
+              </audio>
             </div>
 
             <div class="card">
-              <h3>🔥 Треск костра (10 часов)</h3>
-              <p class="muted" style="margin-bottom:12px;">Звук потрескивающих дров создает ощущение тепла, уюта и защищенности.</p>
-              <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/L_LUpnjgPso" title="Треск костра" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-              </div>
+              <h3>🔥 Треск костра</h3>
+              <p class="muted" style="margin-bottom:16px;">Звук потрескивающих дров создает ощущение тепла, уюта и защищенности.</p>
+              <audio controls loop style="width: 100%; border-radius: 8px;">
+                <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mpeg">
+                Ваш браузер не поддерживает аудио.
+              </audio>
             </div>
 
             <div class="card">
-              <h3>🧘 Медитация для снятия тревоги (10 минут)</h3>
-              <p class="muted" style="margin-bottom:12px;">Мягкая практика, которая поможет переключить внимание с внешнего хаоса на внутреннюю тишину.</p>
-              <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/inpok4MKVLM" title="Медитация" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-              </div>
+              <h3>🧘 Музыка для медитации</h3>
+              <p class="muted" style="margin-bottom:16px;">Спокойная, мягкая мелодия, которая поможет переключить внимание с внешнего хаоса на внутреннюю тишину.</p>
+              <audio controls loop style="width: 100%; border-radius: 8px;">
+                <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_946bc9f951.mp3" type="audio/mpeg">
+                Ваш браузер не поддерживает аудио.
+              </audio>
             </div>
           </div>
         `;
@@ -680,7 +680,24 @@
         app.querySelector('#reg-btn').onclick = () => { const res = Auth.register(app.querySelector('#reg-name').value, app.querySelector('#reg-phone').value); if (!res.ok) return this.toast(res.err); location.hash = '#/cabinet'; };
       },
       renderContacts(app) {
-        app.innerHTML = `<h1 style="font-size:26px; margin-bottom:20px">Контакты</h1><div class="contact-grid"><div class="card contact-card"><div class="icon">☎️</div><h3>Колл-центр</h3><p class="muted">Круглосуточно</p><a href="tel:1475">1475</a></div><div class="card contact-card"><div class="icon">✉️</div><h3>Почта</h3><p class="muted">Для вопросов</p><a href="mailto:help@dailybalance.kz">help@dailybalance.kz</a></div></div>`;
+        app.innerHTML = `
+          <h1 style="font-size:26px; margin-bottom:20px">Контакты</h1>
+          <div class="contact-grid">
+            <!-- Кликабельный номер 1475 -->
+            <div class="card contact-card">
+              <div class="icon">☎️</div>
+              <h3>Колл-центр</h3>
+              <p class="muted">Круглосуточно, бесплатно</p>
+              <a href="tel:1475">1475</a>
+            </div>
+            <div class="card contact-card">
+              <div class="icon">✉️</div>
+              <h3>Почта</h3>
+              <p class="muted">Для вопросов</p>
+              <a href="mailto:help@dailybalance.kz">help@dailybalance.kz</a>
+            </div>
+          </div>
+        `;
       },
       toast(msg) {
         const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
