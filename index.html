@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MentalCare — психическое здоровье в твоём телефоне</title>
+  <title>DailyBalance — твой ежедневный помощник</title>
   
   <style>
     /* ============ ОСНОВНЫЕ СТИЛИ ============ */
@@ -34,32 +34,18 @@
     .logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 20px; }
     .header nav { display: flex; align-items: center; gap: 8px; }
     
-    /* Стили для вкладок */
     .nav-link { 
-      color: #94a3b8; 
-      text-decoration: none; 
-      font-size: 15px; 
-      font-weight: 500;
-      padding: 10px 16px; 
-      border-radius: 10px;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      color: #94a3b8; text-decoration: none; font-size: 15px; font-weight: 500;
+      padding: 10px 16px; border-radius: 10px; transition: all 0.2s ease;
+      display: flex; align-items: center; gap: 6px;
     }
     .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
     .nav-link.active { color: #fff; background: var(--accent); box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4); }
     
     .call-btn { 
-      background: var(--accent); 
-      color: #fff !important; 
-      padding: 10px 20px; 
-      border-radius: 10px; 
-      font-weight: 700; 
-      text-decoration: none;
-      margin-left: 8px;
-      transition: all 0.2s;
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+      background: var(--accent); color: #fff !important; padding: 10px 20px; 
+      border-radius: 10px; font-weight: 700; text-decoration: none; margin-left: 8px;
+      transition: all 0.2s; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
     }
     .call-btn:hover { background: #4f46e5; transform: translateY(-1px); }
 
@@ -85,9 +71,12 @@
     .card h3 { font-size: 16px; margin-bottom: 8px; }
     .muted { color: var(--text-muted); font-size: 14px; line-height: 1.5; }
     
-    /* Сетка карточек */
     .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
     .dash-grid .card { display: flex; flex-direction: column; justify-content: space-between; }
+
+    /* Video Embeds */
+    .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; margin-top: 12px; background: #000; }
+    .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
 
     /* Buttons & Forms */
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 12px; border: none; cursor: pointer; font-size: 15px; font-weight: 600; transition: transform .1s ease, opacity .2s; text-decoration: none; }
@@ -182,10 +171,11 @@
 <body>
 
   <header class="header">
-    <a href="#/" class="logo"><span>🧠 MentalCare</span></a>
+    <a href="#/" class="logo"><span>🧠 DailyBalance</span></a>
     <nav id="main-nav">
       <a href="#/" class="nav-link" data-nav="home">🏠 Главная</a>
       <a href="#/cabinet" class="nav-link" data-nav="cabinet">👤 Кабинет</a>
+      <a href="#/sounds" class="nav-link" data-nav="sounds">🎵 Звуки</a>
       <a href="#/contacts" class="nav-link" data-nav="contacts">✉️ Контакты</a>
       <a href="tel:1475" class="call-btn">☎ 1475</a>
     </nav>
@@ -195,7 +185,7 @@
 
   <footer class="footer">
     <div><strong>Колл-центр: <a href="tel:1475">1475</a></strong> — круглосуточно, бесплатно</div>
-    <div class="muted" style="margin-top:8px;">© MentalCare · Демо-проект</div>
+    <div class="muted" style="margin-top:8px;">© DailyBalance · Демо-проект</div>
   </footer>
 
   <!-- Плавающая кнопка SOS -->
@@ -204,7 +194,7 @@
   <script>
     // ============ 1. STORAGE ============
     const Store = {
-      KEY: 'mentalcare_v2',
+      KEY: 'dailybalance_v1',
       load() { try { return JSON.parse(localStorage.getItem(this.KEY)) || this.empty(); } catch { return this.empty(); } },
       empty() { return { user: null, moodLog: [], dailyProgress: {}, achievements: [], safetyPlan: {}, screeningLog: [] }; },
       save(state) { localStorage.setItem(this.KEY, JSON.stringify(state)); },
@@ -591,13 +581,8 @@
       render() {
         const route = location.hash.slice(2) || 'home'; const app = document.getElementById('app');
         
-        // Подсветка активной вкладки
         document.querySelectorAll('.nav-link').forEach(a => {
-          if (a.dataset.nav === route) {
-            a.classList.add('active');
-          } else {
-            a.classList.remove('active');
-          }
+          if (a.dataset.nav === route) { a.classList.add('active'); } else { a.classList.remove('active'); }
         });
 
         switch (route) {
@@ -606,6 +591,7 @@
           case 'register': this.renderRegister(app); break;
           case 'cabinet': Dashboard.render(app); break;
           case 'daily': Daily.render(app); break;
+          case 'sounds': this.renderSounds(app); break;
           case 'contacts': this.renderContacts(app); break;
           case 'screening': Crisis.renderScreening(app); break;
           case 'safety-plan': Crisis.renderSafetyPlan(app); break;
@@ -618,34 +604,71 @@
         app.innerHTML = `
           <section class="hero">
             <div>
-              <h1>Психическое здоровье <span>в твоём телефоне</span></h1>
-              <p>Ежедневный блок коротких игр и КПТ-упражнений — 5–10 минут в день. Дневник настроения, дыхательные практики и поддержка <strong>1475</strong>.</p>
+              <h1>Твой ежедневный баланс <span>и спокойствие</span></h1>
+              <p>Короткие игры, дыхательные практики и дневник настроения. Всего 5–10 минут в день, чтобы снять стресс и вернуть себе контроль.</p>
               <div class="hero-actions">
                 ${user ? `<a href="#/cabinet" class="btn btn-primary">Открыть кабинет →</a>` : `<a href="#/register" class="btn btn-primary">Начать бесплатно</a><a href="#/login" class="btn btn-ghost">Войти</a>`}
               </div>
             </div>
-            <div class="hero-visual">🧠</div>
+            <div class="hero-visual">🧘</div>
           </section>
           <section class="dash-grid" style="margin-top:20px">
             <div class="card">
               <div>
                 <h3>🎯 Один день = один блок</h3>
-                <p class="muted">Чек-ин, КПТ-упражнение, дыхание, мини-игра и дневник.</p>
+                <p class="muted">Чек-ин, упражнение для ума, дыхание и мини-игра.</p>
               </div>
             </div>
             <div class="card">
               <div>
-                <h3>🆘 Кнопка SOS</h3>
-                <p class="muted">Мгновенная помощь в трудную минуту: дыхание и звонок на 1475.</p>
+                <h3>🎵 Звуки природы</h3>
+                <p class="muted">Шум прибоя, треск костра и медитации для глубокого расслабления.</p>
               </div>
             </div>
             <div class="card">
               <div>
-                <h3>☎️ Колл-центр 1475</h3>
-                <p class="muted">Круглосуточная поддержка бесплатно.</p>
+                <h3>🆘 Мгновенная помощь</h3>
+                <p class="muted">Кнопка SOS с дыханием и контактами поддержки в трудную минуту.</p>
               </div>
             </div>
           </section>
+        `;
+      },
+      renderSounds(app) {
+        app.innerHTML = `
+          <div class="daily-header">
+            <div>
+              <h1 style="font-size:24px">Аптечка спокойствия</h1>
+              <p class="muted">Включите звуки природы или короткую медитацию, чтобы снизить уровень тревоги и вернуться в баланс.</p>
+            </div>
+            <a href="#/cabinet" class="btn btn-ghost">← В кабинет</a>
+          </div>
+          
+          <div class="dash-grid" style="margin-top:20px">
+            <div class="card">
+              <h3>🌊 Шум прибоя (10 часов)</h3>
+              <p class="muted" style="margin-bottom:12px;">Ритмичный шум волн помогает отвлечься от тревожных мыслей и мягко погружает в сон.</p>
+              <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/WHPEKLQID4U" title="Шум прибоя" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>🔥 Треск костра (10 часов)</h3>
+              <p class="muted" style="margin-bottom:12px;">Звук потрескивающих дров создает ощущение тепла, уюта и защищенности.</p>
+              <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/L_LUpnjgPso" title="Треск костра" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>🧘 Медитация для снятия тревоги (10 минут)</h3>
+              <p class="muted" style="margin-bottom:12px;">Мягкая практика, которая поможет переключить внимание с внешнего хаоса на внутреннюю тишину.</p>
+              <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/inpok4MKVLM" title="Медитация" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
         `;
       },
       renderLogin(app) {
@@ -657,7 +680,7 @@
         app.querySelector('#reg-btn').onclick = () => { const res = Auth.register(app.querySelector('#reg-name').value, app.querySelector('#reg-phone').value); if (!res.ok) return this.toast(res.err); location.hash = '#/cabinet'; };
       },
       renderContacts(app) {
-        app.innerHTML = `<h1 style="font-size:26px; margin-bottom:20px">Контакты</h1><div class="contact-grid"><div class="card contact-card"><div class="icon">☎️</div><h3>Колл-центр</h3><p class="muted">Круглосуточно</p><a href="tel:1475">1475</a></div><div class="card contact-card"><div class="icon">✉️</div><h3>Почта</h3><p class="muted">Для вопросов</p><a href="mailto:help@mentalcare.kz">help@mentalcare.kz</a></div></div>`;
+        app.innerHTML = `<h1 style="font-size:26px; margin-bottom:20px">Контакты</h1><div class="contact-grid"><div class="card contact-card"><div class="icon">☎️</div><h3>Колл-центр</h3><p class="muted">Круглосуточно</p><a href="tel:1475">1475</a></div><div class="card contact-card"><div class="icon">✉️</div><h3>Почта</h3><p class="muted">Для вопросов</p><a href="mailto:help@dailybalance.kz">help@dailybalance.kz</a></div></div>`;
       },
       toast(msg) {
         const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
